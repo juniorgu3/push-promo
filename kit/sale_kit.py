@@ -26,7 +26,7 @@ BRANDS = {
                         ('Foam Trucker', 'fw-trucker.png', 35, 'junior-and-the-push-high-crown-trucker', False)]),
  'lite': dict(name='Push Lite', logo=f'{SB}/cloudflare/pages/pushlite/push-lite-logo.png', bg=(13, 14, 16),
               head=(238, 240, 243), text=(238, 240, 243), dim=(163, 169, 180), acc=(226, 167, 46), line=(238, 240, 243),
-              hfont='bs900', sfont='bs800', handle='@pushlitemusic', song='my-brother-and-me-hook.m4a', tagline='JUNIOR & DAVE, SOMETIMES JEFF…',
+              hfont='bs900', sfont='bs800', handle='@pushlitemusic', song='guitars-whiskey-and-women-hook.m4a', tagline='JUNIOR & DAVE, SOMETIMES JEFF…',
               products=[('Push Lite Logo Tee', 'fw-lite-tee.png', 35, 'push-lite-chrome-logo-tee', False),
                         ('Push Lite Logo Hoodie', 'fw-lite-hoodie.png', 55, 'push-lite-logo-hoodie', False),
                         ('Push Lite Long Sleeve', 'fw-lite-ls.png', 40, 'push-lite-logo-long-sleeve', False),
