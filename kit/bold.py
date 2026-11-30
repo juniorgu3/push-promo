@@ -146,7 +146,7 @@ body{{width:{W}px;height:{H}px;background:{a.get('paper', PAPER)};position:relat
 {'' if dark else "<div class='frame'></div>"}
 <div class='wrap'>
   <div class='stars'>{stars}</div>
-  <img class='logo' src='{uri(a['logo'])}'>
+  <img class='logo' src='{uri(s.get('logo', a['logo']))}'>
   <div class='head'>{head_html}</div>
   <div class='photo'><img src='{bg_uri}'></div>
   {multi or f'''<div class='vrow'><div class='at'>&#9733; {s.get('at_label', 'LIVE AT')} &#9733;</div>{venue}</div>

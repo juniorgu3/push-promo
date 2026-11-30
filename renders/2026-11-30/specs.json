@@ -1,0 +1,32 @@
+[
+ {
+  "act": "band",
+  "step": "10d",
+  "headline": "5 DAYS OUT",
+  "format": "feed",
+  "logo": "ink-jatp-bolt.png",
+  "venue": "Generations Restaurant & Pub",
+  "venue_logo": "t-generations-old-logo-502.png",
+  "town": "Wheeling, WV",
+  "date": "2026-12-05",
+  "time": "21:30",
+  "address": "338 National Rd, Wheeling, WV 26003",
+  "out": "band-generations-5days-feed.jpg"
+ },
+ {
+  "act": "band",
+  "step": "10d",
+  "headline": "5 DAYS OUT",
+  "format": "story",
+  "logo": "ink-jatp-bolt.png",
+  "venue": "Generations Restaurant & Pub",
+  "venue_logo": "t-generations-old-logo-502.png",
+  "town": "Wheeling, WV",
+  "date": "2026-12-05",
+  "time": "21:30",
+  "address": "338 National Rd, Wheeling, WV 26003",
+  "out": "band-generations-5days-story.jpg",
+  "photo_h": 380,
+  "head_size": 200
+ }
+]
