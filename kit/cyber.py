@@ -16,12 +16,12 @@ def b64(im, fmt='PNG'):
 
 def font(p): return 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(F, p), 'rb').read()).decode()
 
-p1 = Image.open(f'{SOC}/merch-post-1.jpg').convert('RGB'); p2 = Image.open(f'{SOC}/merch-post-2.jpg').convert('RGB')
-cards = [  # (crop, name, price) - prices checked live on almostlegendarysupply.com Nov 30 2026
-    (p1.crop((58, 490, 508, 940)), 'Big Logo Hoodie', '$55'),
-    (p1.crop((572, 490, 1022, 940)), 'Almost Legendary Hoodie', '$55'),
-    (p2.crop((100, 338, 504, 742)), 'Big Logo Tee', '$35'),
-    (p2.crop((398, 878, 682, 1162)), 'Foam Trucker', '$35'),
+A = os.path.join(HERE, 'assets')
+cards = [  # current store photos (captured from almostlegendarysupply.com Nov 30 2026); prices checked live
+    (Image.open(f'{A}/fw-sandwich-tee.png').convert('RGB'), 'Sandwich Tee', '$35', True),
+    (Image.open(f'{A}/fw-big-logo-hoodie.png').convert('RGB'), 'Big Logo Hoodie', '$55', False),
+    (Image.open(f'{A}/fw-al-hoodie.png').convert('RGB'), 'Almost Legendary Hoodie', '$55', False),
+    (Image.open(f'{A}/fw-trucker.png').convert('RGB'), 'Foam Trucker', '$35', False),
 ]
 logo = Image.open(LOGO).convert('RGBA')
 import numpy as np
@@ -32,8 +32,8 @@ logo = Image.fromarray(_a); logo = logo.crop(logo.getchannel('A').getbbox())
 def page(story):
     W, H = 1080, (1920 if story else 1350)
     top = 250 if story else 40           # story: top 250 / bottom 340 covered
-    card = 276 if story else 290
-    items = ''.join(f"<div class='it'><img src='{b64(c, 'JPEG')}'><b>{n}</b><span>{p}</span></div>" for c, n, p in cards)
+    card = 270 if story else 282
+    items = ''.join(f"<div class='it'><div class='ph'><img src='{b64(c, 'JPEG')}'>{'<em>NEW</em>' if new else ''}</div><b>{n}</b><span>{p}</span></div>" for c, n, p, new in cards)
     return f"""<!doctype html><html><head><style>
 @font-face{{font-family:bs;font-weight:900;src:url({font('fontsource-big-shoulders-display-5.3.0/files/big-shoulders-display-latin-900-normal.woff2')})}}
 @font-face{{font-family:bs;font-weight:800;src:url({font('fontsource-big-shoulders-display-5.3.0/files/big-shoulders-display-latin-800-normal.woff2')})}}
@@ -48,7 +48,10 @@ h1{{font:900 {150 if story else 128}px/.86 bs;letter-spacing:.01em;color:#d6dae1
 .sub{{margin-top:8px;font:800 {58 if story else 52}px/1 bs;letter-spacing:.04em;color:#eef0f3;white-space:nowrap}}
 .grid{{margin-top:{30 if story else 22}px;display:grid;grid-template-columns:repeat(2,{card}px);gap:{22 if story else 16}px 28px}}
 .it{{display:flex;flex-direction:column;align-items:center}}
-.it img{{width:{card}px;height:{card}px;object-fit:cover;object-position:50% 45%;border-radius:12px}}
+
+.ph{{position:relative}}
+.ph em{{position:absolute;top:12px;left:12px;background:#e0b23f;color:#0d0e10;font:800 20px in;font-style:normal;letter-spacing:.14em;padding:6px 12px;border-radius:999px}}
+.it img{{vertical-align:top;width:{card}px;height:{card}px;object-fit:cover;object-position:50% 45%;border-radius:12px}}
 .it b{{margin-top:8px;font:800 30px/1 bs;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}}
 .it span{{margin-top:4px;font:600 22px in;color:#a3a9b4}}
 .code{{margin-top:{34 if story else 24}px;display:flex;align-items:center;gap:18px;border:3px solid #b9c0ca;border-radius:999px;padding:12px 38px;white-space:nowrap}}
