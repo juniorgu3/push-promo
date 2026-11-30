@@ -63,28 +63,54 @@ def cover():
     pill(d, y + 46, 'CODE', 'PUSH10')
     return im.convert('RGB')
 
-def scene(i, t):  # t: 0..1 progress through the scene
+def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3   # ease-out cubic
+
+def layer(draw_fn):
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw_fn(L, ImageDraw.Draw(L)); return L
+
+def place(im, L, p, dx=0, dy=0):
+    """composite layer L at progress p: fades in while moving from (dx,dy) to 0"""
+    if p <= 0: return
+    e = ease(p); L2 = L if e >= 1 else L.copy()
+    if e < 1: L2.putalpha(L2.getchannel('A').point(lambda v: int(v * e)))
+    im.alpha_composite(L2, (int(round(dx * (1 - e))), int(round(dy * (1 - e)))))
+
+def scene(i, t, ls=9.0):  # t: 0..1 through the scene, ls: seconds since the scene started (fly-in)
     name, _, price, sale, new = PRODUCTS[i]
     im = BASE.convert('RGBA'); d = ImageDraw.Draw(im)
     ctext(d, 446, 'CYBER MONDAY  ·  10% OFF', F('in800', 34), GOLD, track=4)
-    s = int(520 * (1 + 0.05 * t)); x = (W - s) // 2; y = 520 + (520 - s) // 2
-    ph = IMGS[i].resize((s, s), Image.LANCZOS)
+    # product: flies in (scale 1.12 -> 1.0, 40px slide, fade) over 0.35 s, then slow push-in to 1.05
+    fp = ease(ls / 0.35); sc = (1.12 - 0.12 * fp) * (1 + 0.05 * t)
+    s = int(520 * sc); x = (W - s) // 2; y = 520 + (520 - s) // 2
+    side = -1 if i % 2 == 0 else 1
+    ph = IMGS[i].resize((s, s), Image.LANCZOS).convert('RGBA')
     m = Image.new('L', (s, s), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, s, s), radius=22, fill=255)
-    im.paste(ph, (x, y), m); boxes.append((x, y, x + s, y + s))
+    ph.putalpha(m.point(lambda v: int(v * min(1, ls / 0.25))))
+    ox = int(side * 40 * (1 - fp)); im.alpha_composite(ph, (x + ox, y))
+    boxes.append((x + ox, y, x + ox + s, y + s))
     if new:
-        f = F('in800', 30); tw = d.textlength('NEW', font=f) + 20 * 2 + 3 * 2
-        d.rounded_rectangle((x + 22, y + 22, x + 22 + tw, y + 22 + 54), radius=27, fill=GOLD)
-        d.text((x + 22 + 20, y + 22 + 10), 'N E W'.replace(' ', ''), font=f, fill=BG)
-    ny = ctext(d, 1066, name, F('bs900', 60 if len(name) < 18 else 54), WHITE)
-    # price row: old price struck, sale price bold
-    fo, fn = F('in600', 38), F('in800', 44)
-    wo, wn = d.textlength(price, font=fo), d.textlength(f'{sale} with code', font=fn)
-    x0 = (W - (wo + 24 + wn)) / 2; py = ny + 16
-    d.text((x0, py + 4), price, font=fo, fill=DIM); ob = fo.getbbox(price)
-    d.line((x0 - 2, py + 4 + (ob[1] + ob[3]) / 2, x0 + wo + 2, py + 4 + (ob[1] + ob[3]) / 2), fill=DIM, width=4)
-    d.text((x0 + wo + 24, py), f'{sale} with code', font=fn, fill=WHITE)
-    boxes.append((x0, py, x0 + wo + 24 + wn, py + 52))
-    pill(d, py + 72, 'CODE', 'PUSH10', k=.82)
+        def nw(L, dl):
+            f = F('in800', 30); tw = dl.textlength('NEW', font=f) + 40
+            dl.rounded_rectangle((x + 22, y + 22, x + 22 + tw, y + 76), radius=27, fill=GOLD)
+            dl.text((x + 42, y + 32), 'NEW', font=f, fill=BG)
+        place(im, layer(nw), (ls - 0.30) / 0.2, 0, -20)
+    # name, price, code pop in after the product (0.1 s apart), sliding up 30px
+    ny_box = []
+    def nm(L, dl): ny_box.append(ctext(dl, 1066, name, F('bs900', 60 if len(name) < 18 else 54), WHITE))
+    Ln = layer(nm); ny = ny_box[0]
+    place(im, Ln, (ls - 0.18) / 0.25, 0, 30)
+    fo, fn = F('in600', 38), F('in800', 44); py = ny + 16
+    def pr(L, dl):
+        wo, wn = dl.textlength(price, font=fo), dl.textlength(f'{sale} with code', font=fn)
+        x0 = (W - (wo + 24 + wn)) / 2
+        dl.text((x0, py + 4), price, font=fo, fill=DIM); ob = fo.getbbox(price); my = py + 4 + (ob[1] + ob[3]) / 2
+        dl.line((x0 - 2, my, x0 + wo + 2, my), fill=DIM, width=4)
+        dl.text((x0 + wo + 24, py), f'{sale} with code', font=fn, fill=WHITE)
+        boxes.append((x0, py, x0 + wo + 24 + wn, py + 52 + 30))
+    place(im, layer(pr), (ls - 0.28) / 0.25, 0, 30)
+    def pl(L, dl):
+        pill(dl, py + 72, 'CODE', 'PUSH10', k=.82)
+    place(im, layer(pl), (ls - 0.38) / 0.25, 0, 0)
     return im.convert('RGB')
 
 def endcard():
@@ -102,11 +128,7 @@ SC = [(0.5, 3.6), (3.6, 6.3), (6.3, 9.0), (9.0, 11.5)]; END = (11.5, 14.5); XF =
 def frame(tt):
     if tt < 0.5: return cover()
     for i, (a, b) in enumerate(SC):
-        if a <= tt < b:
-            f = scene(i, (tt - a) / (b - a))
-            if i and tt - a < XF:  # short crossfade from the previous scene
-                p = scene(i - 1, 1.0); return Image.blend(p, f, (tt - a) / XF)
-            return f
+        if a <= tt < b: return scene(i, (tt - a) / (b - a), tt - a)
     f = endcard()
     if tt - END[0] < XF: return Image.blend(scene(3, 1.0), f, (tt - END[0]) / XF)
     return f
