@@ -229,8 +229,10 @@ def fit_k(fn, kind):
 
 def reel_scene(b, kind, i, S, t, ls, draw=True):
     c = Canvas(b, 1080, 1920, kind); bx = c.box; n, f, v, slug, new = b['products'][i]
-    y = bx[1] + 8
-    y = c.text(y, 'CYBER MONDAY  ·  10% OFF', 'in800', 34, b['acc'], track=.1, draw=draw) + 22
+    y = bx[1] + 4
+    # brand logo stays put (no motion) above the product carousel
+    y = c.logo(y, (bx[2] - bx[0]) * (.62 if b is BRANDS['als'] else .4), 96 if kind == 'reel' else 84, draw) + 14
+    y = c.text(y, 'CYBER MONDAY  ·  10% OFF', 'in800', 30, b['acc'], track=.1, draw=draw) + 18
     slot = S * 1.05; cy = y + slot / 2
     fp = ease(ls / .35); sc = (1.12 - .12 * fp) * (1 + .05 * t); s = S * sc
     ox = (-1 if i % 2 == 0 else 1) * 40 * (1 - fp)
@@ -305,6 +307,11 @@ def run(bk, outdir):
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); report = {}
+    if len(sys.argv) > 2 and sys.argv[2] == 'reels':   # python3 sale_kit.py out reels <kind> brand...
+        kind = sys.argv[3]
+        for bk in sys.argv[4:]:
+            r = reel(BRANDS[bk], kind, os.path.join(out, f"{bk}-sale-reel{'' if kind == 'reel' else '-allapps'}")); print(bk, kind, r)
+        sys.exit()
     for bk in (sys.argv[2:] or list(BRANDS)):
         report[bk] = run(bk, out); print(bk, json.dumps({k: v for k, v in report[bk].items() if k != 'links'}))
     json.dump(report, open(os.path.join(out, 'sale-kit-report.json'), 'w'), indent=1)
