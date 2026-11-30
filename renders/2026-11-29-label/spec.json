@@ -1,0 +1,86 @@
+[
+ {
+  "kind": "reel",
+  "act": "band",
+  "song": "Guitars, Whiskey and Women",
+  "artist": "Junior and The Push",
+  "clip": "guitars-whiskey-and-women-hook.m4a",
+  "hook": "WAIT FOR|THE GUITAR…",
+  "sub": "One of ours. Turn it up before Wheeling.",
+  "photo": "twinkle-studio-pro.jpg",
+  "frac": 1.0,
+  "tagline": "HONKY-TONKIN' COUNTRY ROCKIN'",
+  "out": "band-gww-reel",
+  "title_size": 56,
+  "title_size_main": 46,
+  "site_size": 26
+ },
+ {
+  "kind": "feed",
+  "act": "band",
+  "hook": "YOU MIGHT KNOW|THESE FACES",
+  "sub": "Four of us played the Povertyneck Hillbillies' big run.|These days it's Junior and The Push.",
+  "photo": "IMG_9474.jpg",
+  "out": "band-legacy-feed"
+ },
+ {
+  "kind": "reel",
+  "act": "lite",
+  "song": "Who's Gonna Love Me",
+  "artist": "Junior Guthrie feat. Junior and The Push",
+  "clip": "whos-gonna-love-me-hook.m4a",
+  "hook": "TUESDAY NEEDS|A LITTLE TWANG",
+  "sub": "One of Junior's own. Sing the next line.",
+  "photo": "pushlite-duo3.jpg",
+  "lyrics": [
+   [
+    0,
+    3.7,
+    "I LET IT FEEL, KEEP ME DOWN"
+   ],
+   [
+    3.7,
+    6.6,
+    "FOR TOO LONG I KNOW"
+   ],
+   [
+    7.5,
+    13.2,
+    "I THINK IT'S TIME, I'VE GOT TO LET IT GO"
+   ]
+  ],
+  "out": "lite-whos-gonna-love-me-reel",
+  "title_size": 76,
+  "title_size_main": 56
+ },
+ {
+  "kind": "feed",
+  "act": "lite",
+  "hook": "MEET DAVE",
+  "sub": "The other half of Push Lite.|Say hi at the next one.",
+  "photo": "dave-fence.jpg",
+  "photo_w": 560,
+  "photo_h": 700,
+  "out": "lite-meet-dave-feed"
+ },
+ {
+  "kind": "feed",
+  "act": "junior",
+  "hook": "“THE ONE I'D PICK”",
+  "hook_size": 104,
+  "sub": "Junior Guthrie feat. Junior and The Push|Streaming now · link in bio",
+  "photo": "junior-acoustic.jpg",
+  "out": "junior-one-id-pick-feed"
+ },
+ {
+  "kind": "feed",
+  "act": "junior",
+  "hook": "FORMER POVERTYNECK|LEAD GUITARIST",
+  "hook_size": 96,
+  "sub": "Still the guy with the guitar.|These days I write my own.",
+  "photo": "junior-fence.jpg",
+  "photo_w": 560,
+  "photo_h": 700,
+  "out": "junior-legacy-feed"
+ }
+]

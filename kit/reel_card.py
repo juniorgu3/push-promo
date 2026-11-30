@@ -43,7 +43,7 @@ body{{width:1080px;height:1920px;background:{a['bg']};position:relative;overflow
   <img src='{uri(a['logo'])}' style='max-width:700px;max-height:330px'>
   <div style='font:44px/1.1 bsd8;letter-spacing:6px;color:{a['hot']};text-align:center;white-space:nowrap'>{s.get('tagline', a['tagline'])}</div>
   <div style='width:520px;border-top:4px solid {a['ink']};opacity:.5'></div>
-  <div style='font:92px/1 bsd;letter-spacing:2px;text-align:center;white-space:nowrap'>&#9834; {s['song'].upper()}</div>
+  <div style='font:{s.get("title_size", 92)}px/1 bsd;letter-spacing:2px;text-align:center;white-space:nowrap'>&#9834; {s['song'].upper()}</div>
   <div style='font:30px inter;letter-spacing:1px;text-align:center;white-space:nowrap;opacity:.9'>{s['artist']}</div>
   <div class='stars'>{stars}</div>
 </div></body></html>"""
@@ -56,9 +56,9 @@ body{{width:1080px;height:1920px;background:{a['bg']};position:relative;overflow
   </div>
   <img src='{bg_uri}' style='width:{int(pw)}px;height:{int(ph)}px'>
   <div style='text-align:center'>
-    <div style='font:64px/1 bsd;letter-spacing:2px;white-space:nowrap'>&#9834; {s['song'].upper()}</div>
+    <div style='font:{s.get("title_size_main", 64)}px/1 bsd;letter-spacing:2px;white-space:nowrap'>&#9834; {s['song'].upper()}</div>
     <div style='margin-top:10px;font:30px inter;white-space:nowrap;opacity:.92'>{s['artist']}</div>
-    <div style='margin-top:14px;font:30px interb;letter-spacing:1px;white-space:nowrap;color:{a['hot']}'>{a['site']} &#9733; {a['handle']}</div>
+    <div style='margin-top:14px;font:{s.get("site_size", 30)}px interb;letter-spacing:1px;white-space:nowrap;color:{a['hot']}'>{a['site']} &#9733; {a['handle']}</div>
   </div>
 </div></body></html>"""
 
