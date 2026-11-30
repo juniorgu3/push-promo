@@ -40,7 +40,8 @@ def ribbon_svg(w, h, face, tail):
             f"<rect x='{t * .7}' y='0' width='{w - t * 1.4}' height='{h}' fill='{face}'/></svg>")
 
 def html(s):
-    a = ACTS[s['act']]; story = s.get('format') == 'story'
+    a = dict(ACTS[s['act']]); story = s.get('format') == 'story'
+    if s.get('site'): a['site'] = s['site']  # short show link, e.g. juniorandthepush.com/gen
     if s.get('shows'):
         f0 = s['shows'][0]; s = {'headline': 'THIS WEEKEND', 'address': '', 'venue': '', **s, 'date': f0['date'], 'time': f0['time'], 'town': f0['town']}
     W, H = 1080, (1920 if story else 1350)
