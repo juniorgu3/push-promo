@@ -1,0 +1,40 @@
+[
+ {
+  "act": "band",
+  "step": "10d",
+  "headline": "THANK YOU",
+  "format": "feed",
+  "logo": "ink-jatp-bolt.png",
+  "venue": "Generations Restaurant & Pub",
+  "venue_logo": "t-generations-old-logo-502.png",
+  "town": "Wheeling, WV",
+  "date": "2026-12-05",
+  "time": "21:30",
+  "address": "NEXT &middot; STAGE AE STEELERS TAILGATE &middot; SUN DEC 20",
+  "out": "band-generations-thankyou-feed.jpg",
+  "site": "juniorandthepush.com",
+  "at_label": "LAST NIGHT AT",
+  "photo": "band-field.jpg",
+  "rib_text": "SATURDAY <span class='g'>DEC 5</span>"
+ },
+ {
+  "act": "band",
+  "step": "10d",
+  "headline": "THANK YOU",
+  "format": "story",
+  "logo": "ink-jatp-bolt.png",
+  "venue": "Generations Restaurant & Pub",
+  "venue_logo": "t-generations-old-logo-502.png",
+  "town": "Wheeling, WV",
+  "date": "2026-12-05",
+  "time": "21:30",
+  "address": "NEXT &middot; STAGE AE STEELERS TAILGATE &middot; SUN DEC 20",
+  "out": "band-generations-thankyou-story.jpg",
+  "photo_h": 380,
+  "head_size": 200,
+  "site": "juniorandthepush.com",
+  "at_label": "LAST NIGHT AT",
+  "photo": "band-field.jpg",
+  "rib_text": "SATURDAY <span class='g'>DEC 5</span>"
+ }
+]

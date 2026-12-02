@@ -152,7 +152,7 @@ body{{width:{W}px;height:{H}px;background:{a.get('paper', PAPER)};position:relat
   <div class='photo'><img src='{bg_uri}'></div>
   {multi or f'''<div class='vrow'><div class='at'>&#9733; {s.get('at_label', 'LIVE AT')} &#9733;</div>{venue}</div>
   <div class='place'>{place}</div>
-  <div class='rib'><span>{dt.strftime('%a').upper()} <span class='g'>{dt.strftime('%b').upper()} {dt.day}</span> &middot; {tstr}</span></div>
+  <div class='rib'><span>{s.get('rib_text') or (dt.strftime('%a').upper() + " <span class='g'>" + dt.strftime('%b').upper() + ' ' + str(dt.day) + '</span> &middot; ' + tstr)}</span></div>
   <div class='foot'>{s['address']}</div>'''}
   <div class='foot2' style='{"margin-top:10px" if multi else ""}'>{a['site']}<b>&#9733;</b>{a['handle']}</div>
 </div>
