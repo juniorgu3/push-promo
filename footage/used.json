@@ -1,0 +1,26 @@
+{
+ "rule": "A clip is marked used only after its reel is approved and scheduled. pathname = drive:<id>.",
+ "used": [],
+ "planned_2026-12-06": [
+  {
+   "pathname": "drive:1nI0fVfhJVnVZLyVpvzB-2LfYdGhL5MHf",
+   "post": "lite-hillbillys-live",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1OozxXGCCUmnRoqgIy2KJ0bjonfttj70j",
+   "post": "band-generations-live",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:11kLpDR7zto0JEEGhpWRJYsWa8MDIMACf",
+   "post": "band-from-the-crowd",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1WYKD_XMzYutzgKacuprxLAjNUGIgxPvs",
+   "post": "Junction Tavern live reel (Metricool draft for Mon Dec 7, made Dec 2)",
+   "status": "draft in Metricool, not yet approved"
+  }
+ ]
+}
