@@ -15,6 +15,12 @@ Show promo kit for Junior and The Push, Push Lite and Junior Guthrie. The weekly
 - `songs/`: short hook clips of Junior's own recordings for reels, plus `reel-songs.json` (rotation list and exclusions).
 - `renders/<date>/`: finished posters, stories and reels for each week, with the `specs.json` that made them.
 
+## House video look (every act, every video job)
+
+- `kit/look.py`: the approved film looks as ffmpeg filter chains. **Default is 70s Kodachrome** (chosen Dec 3 2026). Western Dust for show promo, Polaroid / Bleach Bypass for one-offs. `from look import vf` then add `vf()` to the video chain (or `PUSHLOOK=western`).
+- `kit/filmify.py in.mp4 out.mp4`: run LAST on every finished band video for the subtle cracks, dust and pops (builds its cached overlay into `kit/assets/film/` on first use, about 25 s).
+- Weekly label runs, reel_card.py / reel_kit.py builds, video-use edits and one-off reels all go through these two. A reel without them isn't done.
+
 ## Posting from the cloud
 
 Files committed here are public at:
