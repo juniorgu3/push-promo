@@ -31,6 +31,9 @@ with sync_playwright() as p:
         for (const el of document.querySelectorAll('body *')) {
             if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible') bad.push('clipped: ' + el.className);
         }
+        for (const el of document.querySelectorAll('.show .v, .show small, .val, .pill, .band b, .band span, .card b')) {
+            const rg = document.createRange(); rg.selectNodeContents(el); const holder = el.closest('.show,.card,.info') || el.closest('.cols>div'); const pad = holder.matches('.cols>div') ? -1 : 8; if (el.getClientRects().length > 1 || rg.getBoundingClientRect().right > holder.getBoundingClientRect().right - pad) bad.push('wraps or overflows: ' + el.textContent.trim());
+        }
         return bad;
     }""")
     if over:
