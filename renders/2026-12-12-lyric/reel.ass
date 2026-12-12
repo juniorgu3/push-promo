@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,Big Shoulders Display Thin Black,76,&H004EC1F2,&H00DCF3FF,&H003D1B0E,&H96000000,0,0,0,0,100,100,2,0,1,5,3,8,90,130,1135,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.65,0:00:03.83,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf50}TWINKLE {\kf116}TOES, {\kf44}TWINKLE {\kf96}TOES
+Dialogue: 0,0:00:03.83,0:00:07.57,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf104}TWINKLE, {\kf76}TWINKLE, {\kf36}TWINKLE {\kf108}TOES
+Dialogue: 0,0:00:07.57,0:00:10.31,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf50}SANTA'S {\kf44}PROUD {\kf40}OF {\kf66}RUDOLPH'S {\kf36}NOSE
+Dialogue: 0,0:00:10.31,0:00:14.03,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf14}BUT {\kf10}I {\kf26}GET {\kf36}MORE {\kf56}LIGHT {\kf40}FROM {\kf40}TWINKLE {\kf96}TOES
+Dialogue: 0,0:00:14.03,0:00:19.87,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf16}SANTA {\kf100}SAID {\kf144}"RUDOLPH, {\kf28}ALL {\kf16}THE {\kf58}TOYS {\kf56}ARE {\kf30}IN {\kf12}THE {\kf72}SLEIGH
+Dialogue: 0,0:00:19.87,0:00:26.63,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf40}THE {\kf46}BOYS {\kf20}AND {\kf80}GIRLS {\kf22}ARE {\kf52}ALL {\kf16}IN {\kf88}BED, {\kf6}WE {\kf50}MUST {\kf38}BE {\kf26}ON {\kf28}OUR {\kf56}WAY
+Dialogue: 0,0:00:26.63,0:00:33.13,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf56}TONIGHT {\kf64}WILL {\kf38}BE {\kf26}A {\kf68}STORMY {\kf72}NIGHT, {\kf32}WE'LL {\kf38}SEE {\kf52}HOW {\kf40}HARD {\kf22}IT {\kf90}SNOWS
+Dialogue: 0,0:00:33.13,0:00:39.87,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf28}WE {\kf28}NEED {\kf44}MORE {\kf48}LIGHT {\kf42}AND {\kf44}SO {\kf126}TONIGHT, {\kf0}THE {\kf52}LEADER'S {\kf78}TWINKLE {\kf122}TOES"
+Dialogue: 0,0:00:39.87,0:00:43.09,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf48}TWINKLE {\kf110}TOES, {\kf52}TWINKLE {\kf92}TOES
+Dialogue: 0,0:00:43.09,0:00:46.77,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf96}TWINKLE, {\kf76}TWINKLE, {\kf42}TWINKLE {\kf108}TOES
+Dialogue: 0,0:00:46.77,0:00:49.53,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf50}SANTA'S {\kf42}PROUD {\kf40}OF {\kf70}RUDOLPH'S {\kf30}NOSE
+Dialogue: 0,0:00:49.53,0:00:54.66,Lyric,,0,0,0,,{\fad(120,160)}{\k35}{\kf10}BUT {\kf10}I {\kf26}GET {\kf38}MORE {\kf54}LIGHT {\kf40}FROM {\kf42}TWINKLE {\kf98}TOES
