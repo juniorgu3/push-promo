@@ -22,5 +22,93 @@
    "post": "Junction Tavern live reel (Metricool draft for Mon Dec 7, made Dec 2)",
    "status": "draft in Metricool, not yet approved"
   }
+ ],
+ "note_2026-12-13": "planned_2026-12-06 items were never scheduled as planned; Dec 8 reels used other clips. Fan clips with approved:false (review empty) can't be used under the Dec 9 approval rule.",
+ "planned_2026-12-13": [
+  {
+   "pathname": "drive:1YSSd9HOuWJH6_g9vgCxaOgCAi2lUjPKo",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1GfSInOYqp-rElqnvIIM6FxDJ-SUkcnuY",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1TmBaO_oCgyJXkrCUy68s_3vtn2_sP2BT",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1fCJ6mjEZBLTg-PC7dAgfhtXm6DjYFTF7",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1Ijbjbr5mJoqlAqV1gQ5cwvHGR_JbKTMt",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1j-ouRG4PYw345BfZ1NB75J7DrjWlTZ0y",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:10iTUBD-0UxTzs4TLyB2_v8MT0YLfUKCm",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1v-Fjui-TXAgb5UpmFae0Okvgzq65CQDf",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1H9LASCrsvmBEhv_bQxR9ZT5Jp8y4Dab3 (memory only, photo not shown)",
+   "post": "band-first-time",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1t8jdnMOlyRcbeAv9KdWgy1eaz2cPrEJN",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1MeSzlgsvQqjGck8qu1k7L7UnW8BWFJqp",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1F0i6DUDFw_Berx9kp__fGdFq_SbdxHhh",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1lp1akrwQSC3QxVUjs0UQbhzuMUTV-emv",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1Sgs_NgHR9t1Ce908xJWj9bJm3wNkhZkZ",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1n16KQysKkKQU1ufoHeh8lfB_MLUgIy60",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1uYorNZ0OP8RFYPfhbZXbD3J1EP-A3PoC",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  },
+  {
+   "pathname": "drive:1oyw4RhfB3rQ4kOJH2BqGiXI-3xrBsf6g",
+   "post": "band-pittsburgh-pa",
+   "status": "awaiting Junior's OK"
+  }
  ]
 }
