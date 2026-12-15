@@ -21,6 +21,12 @@ Show promo kit for Junior and The Push, Push Lite and Junior Guthrie. The weekly
 - `kit/filmify.py in.mp4 out.mp4`: run LAST on every finished band video for the subtle cracks, dust and pops (builds its cached overlay into `kit/assets/film/` on first use, about 25 s).
 - Weekly label runs, reel_card.py / reel_kit.py builds, video-use edits and one-off reels all go through these two. A reel without them isn't done.
 
+## Check every Reel before it goes to Junior
+
+`python3 kit/check_reel.py final.mp4 --cover cover.jpg --caption caption.txt --best rig`
+
+Measures size, frame rate, loudness, sound to the end, still cover, text position and caption wording, then makes a crop sheet and a side-by-side with the best post of its kind (`learnings/winners.json`). FAIL = fix it. LOOK = check by eye. Needs ffmpeg, tesseract, Pillow and numpy.
+
 ## Posting from the cloud
 
 Files committed here are public at:
