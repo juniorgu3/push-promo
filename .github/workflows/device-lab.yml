@@ -3,6 +3,33 @@ name: Device Lab
 on: { push: { branches: [device-lab] } }
 permissions: { contents: write }
 jobs:
+  engines:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, tag: linux, b: "webkit", i: "webkit", full: full }
+          - { os: ubuntu-latest, tag: linux, b: "firefox", i: "firefox", full: full }
+          - { os: ubuntu-latest, tag: linux, b: "chromium", i: "chromium", full: full }
+          - { os: windows-latest, tag: windows, b: "msedge,chrome,firefox", i: "firefox", full: "" }
+          - { os: macos-latest, tag: mac, b: "chrome,firefox", i: "firefox", full: "" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright==1.63.0 && python -m playwright install --with-deps ${{ matrix.i }}
+      - shell: bash
+        run: |
+          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & python proxy.py lite https://lite.juniorandthepush.com 8125 & sleep 3
+          python lab.py ${{ matrix.tag }} ${{ matrix.b }} ${{ matrix.full }}
+      - name: Save pictures
+        if: always()
+        shell: bash
+        run: |
+          [ -d out ] || exit 0; cd out; git init -q -b r; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm shots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/lab/${{ matrix.tag }}-${{ strategy.job-index }}
   apple:
     runs-on: macos-latest
     timeout-minutes: 45
@@ -13,13 +40,13 @@ jobs:
       - run: pip install -q selenium
       - run: sudo safaridriver --enable && sw_vers
       - run: |
-          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
-          true
+          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & python proxy.py lite https://lite.juniorandthepush.com 8125 & sleep 3
+          python safari.py mac
           pkill -x safaridriver || true
       - name: iPhone and iPad simulators
         if: always()
         run: |
-          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
+          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & python proxy.py lite https://lite.juniorandthepush.com 8125 & sleep 3
           xcrun simctl list devices available | grep -E 'iOS|iPhone|iPad' | head -40
           pick(){ xcrun simctl list devices available -j | python3 -c "import json,sys,re;d=json.load(sys.stdin)['devices'];r=sorted((k for k in d if 'iOS' in k),key=lambda k:[int(x) for x in re.findall(r'\d+',k.split('iOS')[-1])]);m=[x for k in r for x in d[k] if re.search(sys.argv[1],x['name'])];print(m[-1]['udid'] if m else '')" "$1"; }
           for x in "iphone:iPhone.*Pro$" "ipad:iPad"; do

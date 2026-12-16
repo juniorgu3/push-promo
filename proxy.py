@@ -11,6 +11,7 @@ class H(BaseHTTPRequestHandler):
         q=self.path.split('?')[0]; f=os.path.join(root,q.strip('/'),'index.html')
         if '?vlogo' not in self.path and os.path.exists(f): return self.out(200,'text/html; charset=utf-8',open(f,'rb').read())
         if 'not-a-page' in q: return self.out(404,'text/html; charset=utf-8',open(os.path.join(root,'404.html'),'rb').read())
+        if q.endswith('permanent-marker.woff2'): return self.out(200,'font/woff2',open('permanent-marker.woff2','rb').read())
         if self.path not in C:
             try:
                 r=urllib.request.urlopen(urllib.request.Request(up+self.path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30); C[self.path]=(200,r.headers.get('Content-Type','application/octet-stream'),r.read())

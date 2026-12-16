@@ -1,7 +1,7 @@
 import sys,json,os,time
 from playwright.sync_api import sync_playwright
-U='http://127.0.0.1:8123'; J='http://127.0.0.1:8124'; CK=open('checks.js').read()
-PG=['/','/links/','/tip/','/next/','/gen/','/tc/','/stageae/','/winners/','/playlist/','/twinkle-toes/','/not-a-page-123','JG/links/']
+U='http://127.0.0.1:8123'; J='http://127.0.0.1:8124'; L='http://127.0.0.1:8125'; CK=open('checks.js').read()
+PG=['/links/','JG/links/','LT/links/']
 S=[(360,740),(375,667),(375,812),(390,844),(430,932),(768,1024),(820,1180),(1024,640),(1280,680),(1366,650),(1440,780),(1536,740),(1920,960)]
 tag=sys.argv[1]; engines=sys.argv[2].split(','); full='full' in sys.argv; android='android' in sys.argv
 os.makedirs('out',exist_ok=True); R=[]
@@ -29,7 +29,7 @@ def journey(t,w):
 def run(name,t,w,h,pg,shot,jr):
     er=[]; t.on('pageerror',lambda e:er.append(str(e)[:160])); r={'where':tag,'engine':name,'size':f'{w}x{h}','page':pg}
     try:
-        t.goto((J+pg[2:] if pg.startswith('JG') else U+pg),wait_until='domcontentloaded',timeout=45000); t.wait_for_timeout(1500); scroll(t); r.update(ev(t))
+        t.goto((J+pg[2:] if pg.startswith('JG') else L+pg[2:] if pg.startswith('LT') else U+pg),wait_until='domcontentloaded',timeout=45000); t.wait_for_timeout(1500); scroll(t); r.update(ev(t))
         if jr: t.wait_for_timeout(300)
         if shot: t.screenshot(path=f"out/{tag}-{name}-{pg.strip('/').replace('/','_') or 'home'}-{w}.png")
         if jr: r['j']=journey(t,w)
@@ -37,7 +37,7 @@ def run(name,t,w,h,pg,shot,jr):
     r['js']=er; R.append(r); print(json.dumps(r),flush=True)
 with sync_playwright() as p:
     if android:
-        b=p.chromium.connect_over_cdp('http://127.0.0.1:9222'); c=b.contexts[0]; block(c); t=c.pages[0]; t.goto(U+'/tip/'); w,h=t.evaluate('[innerWidth,innerHeight]')
+        b=p.chromium.connect_over_cdp('http://127.0.0.1:9222'); c=b.contexts[0]; block(c); t=c.pages[0]; t.goto(U+'/links/'); w,h=t.evaluate('[innerWidth,innerHeight]')
         for pg in PG: run('chrome',t,w,h,pg,True,pg=='/')
     else:
         for e in engines:
@@ -47,8 +47,8 @@ with sync_playwright() as p:
             for w,h in sizes:
                 m={'viewport':{'width':w,'height':h}}
                 if kind!='firefox' and w<900: m.update(is_mobile=True,has_touch=True,device_scale_factor=2)
-                for pg in (PG if (w,h) in ((390,844),(1440,780)) or not full else ['/','/links/','JG/links/']):
-                    c=b.new_context(**m); block(c); t=c.new_page(); run(e,t,w,h,pg,pg in('/','/links/','/tip/','JG/links/') and w in(390,820,1440),pg=='/'); c.close()
+                for pg in (PG if (w,h) in ((390,844),(1440,780)) or not full else PG):
+                    c=b.new_context(**m); block(c); t=c.new_page(); run(e,t,w,h,pg,w in(390,820,1440),pg=='/'); c.close()
             for w,h in [(360,740),(390,844)]:
                 for pg in PG:
                     c=b.new_context(viewport={'width':w,'height':h}); block(c); c.route('**/*.woff2*',lambda r:r.abort()); c.route('**/fonts.g*/**',lambda r:r.abort()); t=c.new_page(); run(e+'-slowfont',t,w,h,pg,pg=='/links/' and w==390,False); c.close()

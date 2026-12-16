@@ -2,8 +2,8 @@
 import sys,json,os,time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-U='http://127.0.0.1:8123'; J='http://127.0.0.1:8124'; CK=open('checks.js').read(); tag=sys.argv[1]; dev=sys.argv[2] if len(sys.argv)>2 else None
-PG=['/'] if dev else ['/','/links/','/tip/','/next/','/gen/','/tc/','/stageae/','/winners/','/playlist/','/twinkle-toes/','/not-a-page-123','JG/links/']
+U='http://127.0.0.1:8123'; J='http://127.0.0.1:8124'; L='http://127.0.0.1:8125'; CK=open('checks.js').read(); tag=sys.argv[1]; dev=sys.argv[2] if len(sys.argv)>2 else None
+PG=['/links/','JG/links/','LT/links/']
 o=webdriver.SafariOptions()
 if dev:
     o.set_capability('platformName','iOS'); o.set_capability('safari:useSimulator',True); o.set_capability('safari:deviceUDID',dev)
@@ -19,10 +19,10 @@ for size in ([None] if dev else [(1440,900),(1024,760),(500,850)]):
     for pg in PG:
         r={'where':tag,'engine':'safari','page':pg}
         try:
-            d.get(J+pg[2:] if pg.startswith('JG') else U+pg); time.sleep(1.5); H=js('return document.documentElement.scrollHeight')
+            d.get(J+pg[2:] if pg.startswith('JG') else L+pg[2:] if pg.startswith('LT') else U+pg); time.sleep(1.5); H=js('return document.documentElement.scrollHeight')
             for y in range(0,H,700): js('window.scrollTo(0,arguments[0])',y); time.sleep(.09)
             time.sleep(1); js('window.scrollTo(0,0)'); time.sleep(.5); r.update(js(CK)); w=r['w']
-            n=pg.strip('/').replace('/','_') or 'home'; d.save_screenshot(f'out/{tag}-safari-{n}-{w}.png')
+            n=pg.strip('/').replace('/','_') or 'home'; d.save_screenshot(f'out/{tag}-safari-{n}-{w}.png'); js("window.scrollTo(0,document.querySelector('#tix').getBoundingClientRect().top+pageYOffset-60)"); time.sleep(.8); d.save_screenshot(f'out/{tag}-safari-{n}-{w}-tix.png'); js("window.scrollTo(0,document.querySelector('.cta.fan').getBoundingClientRect().top+pageYOffset-60)"); time.sleep(2); d.save_screenshot(f'out/{tag}-safari-{n}-{w}-btns.png')
             if pg=='/':
                 j={}; nav='.subnav' if w<761 else '.nav'
                 for x in('shows','band','music','merch','fans','pushletter'):
