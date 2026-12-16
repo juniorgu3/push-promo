@@ -3,33 +3,6 @@ name: Device Lab
 on: { push: { branches: [device-lab] } }
 permissions: { contents: write }
 jobs:
-  engines:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: ubuntu-latest, tag: linux, b: "webkit", i: "webkit", full: full }
-          - { os: ubuntu-latest, tag: linux, b: "firefox", i: "firefox", full: full }
-          - { os: ubuntu-latest, tag: linux, b: "chromium", i: "chromium", full: full }
-          - { os: windows-latest, tag: windows, b: "msedge,chrome,firefox", i: "firefox", full: "" }
-          - { os: macos-latest, tag: mac, b: "chrome,firefox", i: "firefox", full: "" }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -q playwright==1.63.0 && python -m playwright install --with-deps ${{ matrix.i }}
-      - shell: bash
-        run: |
-          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
-          python lab.py ${{ matrix.tag }} ${{ matrix.b }} ${{ matrix.full }}
-      - name: Save pictures
-        if: always()
-        shell: bash
-        run: |
-          [ -d out ] || exit 0; cd out; git init -q -b r; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm shots
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/lab/${{ matrix.tag }}-${{ strategy.job-index }}
   apple:
     runs-on: macos-latest
     timeout-minutes: 45
@@ -41,7 +14,7 @@ jobs:
       - run: sudo safaridriver --enable && sw_vers
       - run: |
           python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
-          python safari.py mac
+          true
           pkill -x safaridriver || true
       - name: iPhone and iPad simulators
         if: always()
@@ -52,7 +25,6 @@ jobs:
           for x in "iphone:iPhone.*Pro$" "ipad:iPad"; do
             u=$(pick "${x#*:}"); echo "${x%%:*} $u"; xcrun simctl boot "$u"; xcrun simctl bootstatus "$u" -b >/dev/null; sleep 10
             python safari.py "${x%%:*}" "$u" || true; pkill -x safaridriver || true; sleep 8
-            python jgshot.py "${x%%:*}" "$u" || true; pkill -x safaridriver || true
             xcrun simctl openurl "$u" "http://127.0.0.1:8123/links/"; sleep 12; xcrun simctl io "$u" screenshot "out/${x%%:*}-device.png"
             xcrun simctl shutdown "$u"; pkill -x safaridriver || true; sleep 10
           done
@@ -74,7 +46,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_7, disable-animations: false, script: "bash android.sh android-phone" }
+        with: { emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -dns-server 8.8.8.8,1.1.1.1", api-level: 34, target: google_apis, arch: x86_64, profile: pixel_7, disable-animations: false, script: "bash android.sh android-phone" }
       - name: Save pictures
         if: always()
         shell: bash

@@ -17,8 +17,10 @@ def journey(t,w):
     j={}; nav='.subnav' if w<761 else '.nav'
     for x in ('shows','band','music','merch','fans'):
         t.click(f'{nav} a[href="#{x}"]'); t.wait_for_timeout(900)
-        j[x]=t.evaluate("x=>{const k=document.querySelector('#'+x+' h2,#'+x+' h3');return Math.round(k.getBoundingClientRect().top-document.querySelector('#top-bar').getBoundingClientRect().bottom)}",x)
-    t.click('.nav a.pln'); t.wait_for_timeout(900); j['pushletter']=t.evaluate("Math.round(document.querySelector('#pushletter h2').getBoundingClientRect().top-document.querySelector('#top-bar').getBoundingClientRect().bottom)")
+        F="x=>{const k=document.querySelector('#'+x+' h2,#'+x+' h3');return Math.round(k.getBoundingClientRect().top-document.querySelector('#top-bar').getBoundingClientRect().bottom)}"
+        if android: j[x+'_1s']=t.evaluate(F,x); t.wait_for_timeout(4000)
+        j[x]=t.evaluate(F,x)
+    t.click('.nav a.pln'); t.wait_for_timeout(5000 if android else 900); j['pushletter']=t.evaluate("Math.round(document.querySelector('#pushletter h2').getBoundingClientRect().top-document.querySelector('#top-bar').getBoundingClientRect().bottom)")
     t.fill('#plEmail','bad'); t.click('#plForm button'); j['bad']=t.inner_text('#plMsg'); t.fill('#plEmail','test@example.com'); t.click('#plForm button'); t.wait_for_timeout(700); j['ok']=t.inner_text('#plMsg')
     t.click('.allshows'); j['dates']=t.evaluate("[...document.querySelectorAll('#showList .show')].filter(e=>e.offsetHeight).length")
     t.click('.flip >> nth=0'); t.wait_for_timeout(600); j['flip']=t.evaluate("document.querySelector('.flip').classList.contains('on')")

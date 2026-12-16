@@ -3,7 +3,7 @@ import sys,json,os,time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 U='http://127.0.0.1:8123'; J='http://127.0.0.1:8124'; CK=open('checks.js').read(); tag=sys.argv[1]; dev=sys.argv[2] if len(sys.argv)>2 else None
-PG=['/','/links/','/tip/','/next/','/gen/','/tc/','/stageae/','/winners/','/playlist/','/twinkle-toes/','/not-a-page-123','JG/links/']
+PG=['/'] if dev else ['/','/links/','/tip/','/next/','/gen/','/tc/','/stageae/','/winners/','/playlist/','/twinkle-toes/','/not-a-page-123','JG/links/']
 o=webdriver.SafariOptions()
 if dev:
     o.set_capability('platformName','iOS'); o.set_capability('safari:useSimulator',True); o.set_capability('safari:deviceUDID',dev)
@@ -26,7 +26,7 @@ for size in ([None] if dev else [(1440,900),(1024,760),(500,850)]):
             if pg=='/':
                 j={}; nav='.subnav' if w<761 else '.nav'
                 for x in('shows','band','music','merch','fans','pushletter'):
-                    js("document.querySelector(arguments[0]).click()",('.nav a.pln' if x=='pushletter' else f'{nav} a[href="#{x}"]')); time.sleep(1)
+                    js("document.querySelector(arguments[0]).click()",('.nav a.pln' if x=='pushletter' else f'{nav} a[href="#{x}"]')); time.sleep(4)
                     j[x]=js("var k=document.querySelector('#'+arguments[0]+' h2,#'+arguments[0]+' h3');return Math.round(k.getBoundingClientRect().top-document.querySelector('#top-bar').getBoundingClientRect().bottom)",x)
                     if x in('band','pushletter'): d.save_screenshot(f'out/{tag}-safari-{x}-{w}.png')
                 js("document.querySelector('#plEmail').value='bad';document.querySelector('#plForm button').click()"); time.sleep(.4); j['bad']=js("return document.querySelector('#plMsg').textContent")

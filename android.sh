@@ -1,4 +1,5 @@
 set -x
+for i in $(seq 20); do adb shell ping -c1 -W3 juniorguthrie.com && break; adb shell svc wifi disable; adb shell svc data enable; sleep 6; adb shell svc wifi enable; sleep 6; done
 adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run --disable-notifications --remote-allow-origins=*" > /data/local/tmp/chrome-command-line'
 adb shell am set-debug-app --persistent com.android.chrome; adb shell am force-stop com.android.chrome
 adb shell dumpsys package com.android.chrome | grep versionName | head -1; adb shell getprop ro.build.version.release
