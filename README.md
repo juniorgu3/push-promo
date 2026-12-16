@@ -21,6 +21,14 @@ Show promo kit for Junior and The Push, Push Lite and Junior Guthrie. The weekly
 - `kit/filmify.py in.mp4 out.mp4`: run LAST on every finished band video for the subtle cracks, dust and pops (builds its cached overlay into `kit/assets/film/` on first use, about 25 s).
 - Weekly label runs, reel_card.py / reel_kit.py builds, video-use edits and one-off reels all go through these two. A reel without them isn't done.
 
+## Dig, cut, check (every job with raw footage)
+
+1. `python3 kit/dig.py FOLDER --out digs/<date>`: searches raw clips for laughs, crowd, singing, guitar, drums and talking, and makes numbered sheets of the best moments. Leaves out swearing and Junction Tavern.
+2. `python3 kit/cut.py digs/<date>/moments.json out.mp4 --picks 4,11,5 --song song.m4a`: cuts the picks on the beat. Never slows a clip down to fill time.
+3. `python3 kit/smooth_check.py out.mp4 --song`: finds stutter, freezes, off-beat cuts and sound jumps. Fix them before look.py and filmify.py.
+
+Why: the Twinkle Toes animated video (Dec 12 2026) stretched 24 fps clips into a 30 fps video, and it stuttered.
+
 ## Check every Reel before it goes to Junior
 
 `python3 kit/check_reel.py final.mp4 --cover cover.jpg --caption caption.txt --best rig`
