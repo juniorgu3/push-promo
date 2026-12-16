@@ -9,6 +9,8 @@ style  rig (house Anton) | poster70 | hatch | marker | roadcase | marquee
 move   push | pull | punch | hold      cut (into this shot)   hard | whip | zoom | flash | burn
 lines  [start, end, text] in clip time. Read them against the sound first; captions are never guessed on screen
 tight  drops dead pauses over 0.45 s (never laughs or playing), and changes the framing at each so it doesn't look like a skip
+see    {"clip", "in"}: show a different picture while this shot's sound keeps going, for when the line is great and the camera wasn't
+y      caption height, if the automatic one sits wrong
 punch  a word that lands big. Sound: "ends" keeps effects to the first and last second (the rule for show footage); "cuts" is for comedy and talk
 Text stays in x 90-950, y 430-1310, picks the side of the band that keeps off faces, and never hides a face. It can't see guitars: check those.
 Fonts are SIL Open Font License or Apache. Sounds in kit/sfx are CC0 (SFX Kit by Wyzowl). Both are fine for commercial use.
@@ -124,10 +126,11 @@ def main():
         for _ in range(lead): enc.stdin.write(fr.tobytes())
         cv2.imwrite(os.path.splitext(out)[0] + '-cover.jpg', fr, [1, 94])
     for gi, g in enumerate(segs):
-        n = round((g['b'] - g['a']) * FPS); sty = g.get('style', st); fb = [z for t in np.linspace(g['a'] + .1, g['b'] - .1, 4) for z in faces(g['clip'], t)]
+        n = round((g['b'] - g['a']) * FPS); sty = g.get('style', st); see = g.get('see') or {}; pf, pa = see.get('clip', g['clip']), see.get('in', g['in']) + g['a'] - g['in'] if see else g['a']
+        fb = [z for t in np.linspace(pa + .1, pa + g['b'] - g['a'] - .1, 4) for z in faces(pf, t)]
         big = max(fb, key=lambda z: z[2] * z[3]) if fb else (W * .35, H * .3, W * .3, H * .15); fx, fy = big[0] + big[2] / 2, big[1] + big[3] / 2
         cap_y = min((1130, 560, 880), key=lambda y: (sum(max(0, min(z[1] + z[3], y + 130) - max(z[1], y - 130)) for z in fb) * 10, -y))
-        caps = []
+        cap_y = g.get('y', cap_y); caps = []
         for s0, e0, txt in g.get('lines', []):                                  # break lines into cards of up to 4 words, timed by word length
             ws = txt.split(); L = np.array([len(w) + 2 for w in ws], float); t = s0 + np.concatenate([[0], np.cumsum(L)]) / L.sum() * (e0 - s0); i = 0
             while i < len(ws):
@@ -135,7 +138,7 @@ def main():
                 while j < len(ws) and j - i < 4 and sum(map(len, ws[i:j + 1])) <= 18 and ws[j - 1][-1] not in '.?!,': j += 1
                 if len(ws) - j == 1 and j - i < 5: j += 1
                 caps.append((t[i], t[j], ws[i:j], t[i:j + 1])); i = j
-        pc = {}; pun = str(g.get('punch') or '').upper(); dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f"{g['a']:.4f}", '-i', g['clip'], '-frames:v', str(n), '-vf', vchain(g['clip']), '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+        pc = {}; pun = str(g.get('punch') or '').upper(); dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{pa:.4f}', '-i', pf, '-frames:v', str(n), '-vf', vchain(pf), '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
         nxt = segs[gi + 1]['cut'] if gi + 1 < len(segs) else 'hard'; last = None; hit = None
         for k in range(n):
             b = dec.stdout.read(W * H * 3)

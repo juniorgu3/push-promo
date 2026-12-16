@@ -6,6 +6,11 @@
 Fast first pass over everything (sound plus key frames), then a close look at only the promising spots.
 Jokes: finds a laugh, then backs up to where the setup starts and keeps the whole laugh. Talk: lively lines, cut at full sentences.
 Motion: people moving, with camera shake taken out. Music: crowd, singing, guitar, drums.
+Stories, one-liners and quips: read out of the words, because nobody has to laugh for a line to be great.
+BEST RESULTS, every time: after the run, Claude reads script.txt like a story editor and writes choices.json:
+  [{"clip": "IMG_0021", "in": 61.0, "out": 92.5, "kind": "story", "why": "how the first gig went wrong"}]   then  dig.py SAME_FOLDER --out SAME --choose choices.json
+What to look for: a hook in the first line, something at stake or a surprise, a detail only this person would know, a clean last line, makes sense with no setup.
+Kinds: story, one-liner, quip, joke, heart (a real, feeling moment), talk. Skip inside talk, claims that can't be checked, and anything that puts someone down.
 --deep reads every word said, for long interviews or banter, and is slower. script.txt always has what was heard, to pick from by reading.
 Makes: moments.json (ranked in/out points), sheet-*.jpg (numbered pictures to pick from), and with --clips
 a short preview of each pick. Never changes the footage. Results are cached per clip, so re-runs are quick.
@@ -18,7 +23,7 @@ import numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
 warnings.filterwarnings('ignore')
-VERSION = 14
+VERSION = 21
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.expanduser('~/.cache/push-dig')
 MODELS = {'yunet.onnx': 'https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx',
           'yamnet.tflite': 'https://huggingface.co/thelou1s/yamnet/resolve/main/lite-model_yamnet_tflite_1.tflite'}
@@ -118,6 +123,40 @@ def peaks(sc, gap, floor, most):
         if all(abs(i - j) >= gap for j in out): out.append(int(i))
     return out
 
+TELL = re.compile(r"\b(one (time|night|day)|back (then|when|in)|years? ago|when (i|we|he|she|they) (was|were|got|first|started)|i remember|i('ll| will) never forget|true story|the story|(and|so) then|turns out|come to find out|ended up|all of a sudden|next thing|(he|she|they|i) (goes|was like|said|says|told|looks? at)|used to|growing up|first (time|gig|song|band)|never knew|nobody knew)\b", re.I)
+HEART = re.compile(r"\b(love|proud|miss|lost|dream|scared|cried|family|dad|mom|son|daughter|brother|kids?|thank(s|ful)?|grateful|hard|believe|promise|forever|finally|worth|means? (a lot|everything|the world)|life)\b", re.I)
+BITE = re.compile(r"\b(never|always|every|nobody|everybody|nothing|only|worst|best|ever|hell|crazy|damn|stop|just|real|legend\w*|that's (my|what|how|why)|like an? |instead of|not (a|the|my)|if (you|i)|you (can't|don't|gotta|know you))\b", re.I)
+DULL = re.compile(r"^(yeah|yep|okay|ok|all right|alright|right|no|so|well|um+|uh+|let's see|here we go|thank you|what|huh|hey|good|cool|one two)\b[\s,.!?]*(yeah|okay|right|here|now|good)?[.!?]?$", re.I)
+
+def sentences(W):
+    out, cur = [], []
+    for w in W:
+        if cur and (w[0] - cur[-1][1] > .7 or cur[-1][2][-1:] in '.?!'): out.append(cur); cur = []
+        cur.append(w)
+    return [dict(s=c[0][0], e=c[-1][1], t=' '.join(w[2] for w in c), n=len(c), p=float(np.mean([w[3] for w in c]))) for c in out + ([cur] if cur else [])]
+
+def worded(W, laugh, lively):
+    """Candidates that live in the words: stories, one-liners and quick comebacks. A first guess only. Reading script.txt and using --choose is what makes it good."""
+    S = sentences(W); out = []; at = lambda a, t: float(a[min(max(int(t), 0), len(a) - 1)])
+    for i, q in enumerate(S):
+        d = q['e'] - q['s']; after = max([at(laugh, q['e'] + k) for k in (0, 1, 2)]); prev = S[i - 1] if i else None
+        if not 3 <= q['n'] <= 18 or not .7 <= d <= 8 or q['p'] < .55 or DULL.match(q['t']): continue
+        v = .25 + .12 * min(len(BITE.findall(q['t'])), 2) + .12 * min(len(HEART.findall(q['t'])), 2) + .3 * min(after * 4, 1) + .12 * (q['n'] <= 10) + .1 * at(lively, q['s'])
+        s0 = q['s']; kind = 'one-liner'
+        if prev and q['s'] - prev['e'] < 1.6 and prev['t'].endswith('?') and prev['n'] >= 3: v += .22; s0 = prev['s']; kind = 'quip'      # question, then the comeback: keep both
+        if v >= .5: out.append((kind, s0, q['e'], min(v, 1)))
+    i = 0
+    while i < len(S):                                                              # stories: one person rolling for 10 to 75 seconds
+        j = i
+        while j + 1 < len(S) and S[j + 1]['s'] - S[j]['e'] < 2.2 and S[j + 1]['e'] - S[i]['s'] < 75: j += 1
+        txt = ' '.join(x['t'] for x in S[i:j + 1]); d = S[j]['e'] - S[i]['s']; k = len(TELL.findall(txt)); nw = len(txt.split())
+        if d >= 10 and nw / d > 1.3 and k:
+            a = next((x for x in range(i, j + 1) if TELL.search(S[x]['t'])), i); a = max(i, a - 1)
+            while a < j and DULL.match(S[a]['t']): a += 1
+            if S[j]['e'] - S[a]['s'] >= 8: out.append(('story', S[a]['s'], S[j]['e'], min(1, .4 + .1 * min(k, 4) + .06 * min(len(HEART.findall(txt)), 3) + .1 * min(d / 30, 1))))
+        i = j + 1
+    return out
+
 def study(f, deep):
     st = os.stat(f); c = os.path.join(CACHE, hashlib.md5(f'{os.path.basename(f)}|{st.st_size}|{VERSION}|{deep}'.encode()).hexdigest() + '.json')
     if os.path.exists(c): return json.load(open(c))
@@ -140,13 +179,23 @@ def study(f, deep):
     said = []; spans = []
     for k, i, _ in C:
         if k in ('joke', 'talk'): spans.append([max(0, i - (14 if k == 'joke' else 9)), min(dur, i + (5 if k == 'joke' else 9))])
+    chat = smooth(snd['talk'], 3) > np.maximum(.22, .9 * snd['sing'])              # everywhere somebody is talking, not singing
+    spans += [[max(0, i - 1), min(dur, i + 2)] for i in range(n) if chat[i]]
     spans = [[0, dur]] if deep else sorted(spans); mer = []
     for s, e in spans:
-        if mer and s <= mer[-1][1] + 1: mer[-1][1] = max(mer[-1][1], e)
+        if mer and s <= mer[-1][1] + 3: mer[-1][1] = max(mer[-1][1], e)
         else: mer.append([s, e])
     if has:
         for s, e in mer: said += words(y, s, e)
     rows = []
+    def add(k, s0, e0, ear, txt):
+        a, b = int(s0), max(int(s0) + 1, int(np.ceil(e0)))
+        rows.append(dict(kind=k, ear=round(ear, 3), **{'in': round(s0, 2), 'out': round(e0, 2)}, says=txt, pic=round(float(pic[a:b].mean()), 3), focus=round(float(focus[a:b].mean()), 3),
+                         light=round(float(v['light'][a:b].mean()), 1), face=round(float(v['face'][a:b].max()), 4), hype=round(float(lift[a:b].max()), 2)))
+    wd = worded(said, snd['laugh'], lively)
+    for kind, per_min in (('story', 1), ('one-liner', 1), ('quip', .7)):
+        for k, s, e, val in sorted([x for x in wd if x[0] == kind], key=lambda x: -x[3])[:int(2 + per_min * m)]:
+            s, e = max(0, s - .12), min(dur, e + (1.2 if snd['laugh'][min(int(e) + 1, n - 1)] > .08 else .3)); add(k, s, e, val, ' '.join(w[2] for w in said if w[0] >= s - .02 and w[1] <= e + .05))
     for k, i, ear in C:
         if k in ('joke', 'talk'):
             near = [w for w in said if (i - 14 if k == 'joke' else i - 9) <= w[0] <= i + (2.5 if k == 'joke' else 9)]
@@ -173,18 +222,17 @@ def study(f, deep):
             txt = ' '.join(w[2] for w in said if w[0] >= s0 - .02 and w[1] <= e0 + .05)
         else: s0 = float(np.clip(i - 4, 0, max(0, dur - 8))); e0 = min(dur, s0 + 8); txt = ''
         if e0 - s0 < 1 or s0 >= dur - 1: continue
-        a, b = int(s0), max(int(s0) + 1, int(np.ceil(e0)))
-        rows.append(dict(kind=k, ear=round(ear, 3), **{'in': round(s0, 2), 'out': round(e0, 2)}, says=txt, pic=round(float(pic[a:b].mean()), 3), focus=round(float(focus[a:b].mean()), 3),
-                         light=round(float(v['light'][a:b].mean()), 1), face=round(float(v['face'][a:b].max()), 4), hype=round(float(lift[a:b].max()), 2)))
+        add(k, s0, e0, ear, txt)
     for r in rows: r['pre'] = r['ear'] + .5 * r['pic'] + (.5 if r['kind'] == 'joke' else 0)            # only the best spots earn the slower close look
-    rows = sorted(rows, key=lambda r: -r['pre'])[:int(3 + 1.5 * m)]; uniq = {}
+    told = [r for r in rows if r['kind'] in WORDY]; rows = told + sorted([r for r in rows if r['kind'] not in WORDY], key=lambda r: -r['pre'])[:int(3 + 1.5 * m)]; uniq = {}
     for r in rows: uniq.setdefault((r['in'] // 1.5, r['out'] // 1.5), None)
     for k in uniq:
-        s0, e0 = next((r['in'], r['out']) for r in rows if (r['in'] // 1.5, r['out'] // 1.5) == k); uniq[k] = closeup(f, s0, e0 - s0)
+        s0, e0 = next((r['in'], r['out']) for r in rows if (r['in'] // 1.5, r['out'] // 1.5) == k); uniq[k] = closeup(f, s0, min(e0 - s0, 10))
     for r in rows: r.update(uniq[(r['in'] // 1.5, r['out'] // 1.5)])
     r = dict(dur=dur, rows=rows, said=said); os.makedirs(CACHE, exist_ok=True); json.dump(r, open(c, 'w')); return r
 
-KINDS = ('joke', 'talk', 'motion', 'crowd', 'singing', 'guitar', 'drums')
+WORDY = ('story', 'one-liner', 'quip')
+KINDS = ('joke', 'story', 'one-liner', 'quip', 'heart', 'talk', 'motion', 'crowd', 'singing', 'guitar', 'drums')
 def pick(f, r, allow):
     out = []
     for m in r['rows']:
@@ -194,8 +242,8 @@ def pick(f, r, allow):
         look = .45 * m['pic'] + .4 * steady + .15 * move; sw = bool(SWEAR.search(m['says']))
         if (sw and not allow) or m['light'] < 14: continue
         flags = [a for a, bad in (('soft focus', m['focus'] < .45), ('shaky', steady < .5), ('dark', m['light'] < 30), ('no face', m['face'] == 0), ('swearing', sw)) if bad]
-        if 'shaky' in flags and 'soft focus' in flags and m['kind'] not in ('joke', 'talk'): continue
-        w = .75 if m['kind'] in ('joke', 'talk') else .55                                       # for words the sound matters most
+        if 'shaky' in flags and 'soft focus' in flags and m['kind'] not in ('joke', 'talk', *WORDY): continue
+        w = .75 if m['kind'] in ('joke', 'talk', *WORDY) else .55                                       # for words the sound matters most
         out.append({'clip': f, 'kind': m['kind'], 'in': m['in'], 'out': m['out'], 'best_look': min(m['best'], m['out'] - .5), 'score': round(100 * (w * ear + (1 - w) * look)), 'says': m['says'], 'watch_for': flags})
     return out
 
@@ -204,7 +252,7 @@ def grab(m, w=360):
     b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.2f}', '-i', m['clip'], '-frames:v', '1', '-vf', f'scale={w}:{w}:force_original_aspect_ratio=decrease', '-f', 'image2pipe', '-c:v', 'png', '-'], capture_output=True).stdout
     return Image.open(io.BytesIO(b)).convert('RGB') if b else Image.new('RGB', (w, w))
 
-def sheets(M, out):
+def sheets(M, out, name='sheet'):
     try: F = lambda s: ImageFont.truetype(next(p for p in (os.path.join(HERE, 'fonts/ttf/itight700.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)), s)
     except StopIteration: F = lambda s: ImageFont.load_default(s)
     for pg in range(0, len(M), 9):
@@ -213,11 +261,11 @@ def sheets(M, out):
             x, y = 20 + j % 3 * 380, 20 + j // 3 * 485; im = grab(m); S.paste(im, (x + (360 - im.width) // 2, y + (360 - im.height) // 2))
             d.rounded_rectangle((x, y, x + 64, y + 52), 8, fill='#C8102E'); d.text((x + 32, y + 26), str(m['n']), font=F(32), fill='white', anchor='mm')
             d.text((x, y + 370), f"{m['kind'].upper()}  {m['score']}", font=F(26), fill='white')
-            d.text((x, y + 402), f"{os.path.splitext(os.path.basename(m['clip']))[0]}  {int(m['in'] // 60)}:{m['in'] % 60:04.1f}", font=F(20), fill='#bbb')
-            t = m['says'] or ', '.join(m['watch_for']); f3 = F(19); q = t
+            d.text((x, y + 402), f"{os.path.splitext(os.path.basename(m['clip']))[0][:22]}  {int(m['in'] // 60)}:{m['in'] % 60:04.1f}", font=F(20), fill='#bbb')
+            t = m.get('why') or m['says'] or ', '.join(m['watch_for']); f3 = F(19); q = t
             while q and d.textlength(q + '…', font=f3) > 350: q = q[:-1]
             d.text((x, y + 430), t if q == t else q + '…', font=f3, fill='#E9B53B')
-        S.save(os.path.join(out, f'sheet-{pg // 9 + 1}.jpg'), quality=88)
+        S.save(os.path.join(out, f'{name}-{pg // 9 + 1}.jpg'), quality=88)
 
 def lines(W):
     out = []; cur = []
@@ -226,19 +274,35 @@ def lines(W):
         cur.append(w)
     return '\n'.join(f"{int(c[0][0] // 60)}:{c[0][0] % 60:04.1f}  {' '.join(w[2] for w in c)}" for c in out + ([cur] if cur else []))
 
+def choose(fs, picks, out):
+    """Turn picks made by reading script.txt into exact, word-tight moments."""
+    keep = []
+    for p in picks:
+        f = next((f for f in fs if p['clip'] in os.path.basename(f)), None)
+        if not f: print('No clip matches', p['clip']); continue
+        r = study(f, False) ; W = r['said']; s, e = p['in'], p['out']; S = sentences(W)
+        a = min(S, key=lambda q: abs(q['s'] - s), default=None); b = min(S, key=lambda q: abs(q['e'] - e), default=None)
+        if a and abs(a['s'] - s) < 1: s = a['s']
+        if b and abs(b['e'] - e) < 1: e = b['e']
+        s, e = max(0, s - .12), min(r['dur'], e + p.get('tail', .3)); c = closeup(f, s, min(e - s, 10))
+        keep.append({'n': len(keep) + 1, 'clip': f, 'kind': p['kind'], 'in': round(s, 2), 'out': round(e, 2), 'best_look': min(c['best'], e - .5), 'score': p.get('rank', 100 - len(keep)), 'why': p.get('why', ''),
+                     'says': ' '.join(w[2] for w in W if w[0] >= s - .02 and w[1] <= e + .05), 'watch_for': (['shaky'] if c['shake'] > 3.2 else [])})
+    json.dump({'moments': keep}, open(os.path.join(out, 'chosen.json'), 'w'), indent=1); sheets(keep, out, 'chosen'); print(f'{len(keep)} chosen moments in {out}')
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('src', nargs='+'); ap.add_argument('--out', default='digs'); ap.add_argument('--top', type=int, default=27)
-    ap.add_argument('--clips', action='store_true'); ap.add_argument('--deep', action='store_true'); ap.add_argument('--allow-swearing', action='store_true'); a = ap.parse_args()
+    ap.add_argument('--clips', action='store_true'); ap.add_argument('--deep', action='store_true'); ap.add_argument('--allow-swearing', action='store_true'); ap.add_argument('--choose'); a = ap.parse_args()
     fs = sorted({f for s in a.src for f in (glob.glob(os.path.join(glob.escape(s), '**', '*'), recursive=True) if os.path.isdir(s) else [s]) if f.lower().endswith(VID)})
     fs = [f for f in fs if 'junction' not in f.lower() and 'do not post' not in f.lower()]
     if not fs: sys.exit('No video found.')
+    if a.choose: return choose(fs, json.load(open(a.choose)), a.out)
     os.makedirs(a.out, exist_ok=True); M = []; tot = 0; T0 = time.time(); script = []
     for f in fs:
         try: r = study(f, a.deep)
         except Exception as e: print(f'SKIPPED {f}: {e}'); continue
         if not r: continue
         tot += r['dur']; script.append(f'\n== {os.path.basename(f)}\n' + lines(r['said'])); m = pick(f, r, a.allow_swearing); M += m; print(f"{os.path.basename(f)}: {r['dur'] / 60:.1f} min, {len(m)} moments", flush=True)
-    M.sort(key=lambda m: -m['score'] - (25 if m['kind'] == 'joke' else 10 if m['kind'] == 'talk' else 0))          # entertainment first: jokes, then talk
+    M.sort(key=lambda m: -m['score'] - (45 if m['kind'] == 'joke' else 30 if m['kind'] == 'story' else 25 if m['kind'] in WORDY else 5 if m['kind'] == 'talk' else 0))          # entertainment first: jokes, then talk
     keep, per = [], {}                                                             # best first, but a mix of kinds and clips
     for cap in (max(2, a.top // 4), 10 ** 6):
         for m in M:

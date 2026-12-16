@@ -23,11 +23,12 @@ Show promo kit for Junior and The Push, Push Lite and Junior Guthrie. The weekly
 
 ## Dig, edit, check (every job with raw footage)
 
-1. `python3 kit/dig.py FOLDER --out digs/<date>`: finds jokes, talk, motion, crowd, singing, guitar and drums. Makes numbered sheets plus script.txt (what was said). Add `--deep` to read every word. Leaves out swearing it hears, and Junction Tavern.
+1. `python3 kit/dig.py FOLDER --out digs/<date>`: finds jokes, stories, one-liners, quips, talk, motion, crowd, singing, guitar and drums. Makes numbered sheets plus script.txt (what was said). Add `--deep` to read every word. Leaves out swearing it hears, and Junction Tavern.
+   Then read script.txt like a story editor, write choices.json, and run it again with `--choose choices.json`. This read finds lines the scores miss, so never skip it.
 2. Talk and comedy: `python3 kit/studio.py plan.json out.mp4` for captions (6 styles), camera moves, transitions, sound effects, look and film. Song cuts: `python3 kit/cut.py`, which cuts on the beat and never slows a clip to fill time.
 3. `python3 kit/smooth_check.py out.mp4` (`--song` for song cuts), then check_reel.py.
 
-Type captions from the real words, never straight from speech recognition. Style "rig" is the house look; the other five need Junior's OK first.
+Type captions from the real words, never straight from speech recognition. All six caption styles are approved options (Junior, Dec 16 2026): rig (Anton, the default), poster70, hatch, marker, roadcase, marquee.
 Fonts: SIL OFL or Apache (kit/fonts/licenses). Sounds: CC0, from SFX Kit by Wyzowl. Needs pip: ai-edge-litert faster-whisper librosa opencv-python-headless pillow numpy.
 
 ## Check every Reel before it goes to Junior
