@@ -51,7 +51,8 @@ jobs:
           pick(){ xcrun simctl list devices available -j | python3 -c "import json,sys,re;d=json.load(sys.stdin)['devices'];r=sorted((k for k in d if 'iOS' in k),key=lambda k:[int(x) for x in re.findall(r'\d+',k.split('iOS')[-1])]);m=[x for k in r for x in d[k] if re.search(sys.argv[1],x['name'])];print(m[-1]['udid'] if m else '')" "$1"; }
           for x in "iphone:iPhone.*Pro$" "ipad:iPad"; do
             u=$(pick "${x#*:}"); echo "${x%%:*} $u"; xcrun simctl boot "$u"; xcrun simctl bootstatus "$u" -b >/dev/null; sleep 10
-            python safari.py "${x%%:*}" "$u" || true
+            python safari.py "${x%%:*}" "$u" || true; pkill -x safaridriver || true; sleep 8
+            python jgshot.py "${x%%:*}" "$u" || true; pkill -x safaridriver || true
             xcrun simctl openurl "$u" "http://127.0.0.1:8123/links/"; sleep 12; xcrun simctl io "$u" screenshot "out/${x%%:*}-device.png"
             xcrun simctl shutdown "$u"; pkill -x safaridriver || true; sleep 10
           done
