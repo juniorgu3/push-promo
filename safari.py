@@ -2,12 +2,16 @@
 import sys,json,os,time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-U='https://www.juniorandthepush.com'; CK=open('checks.js').read(); tag=sys.argv[1]; dev=sys.argv[2] if len(sys.argv)>2 else None
-PG=['/','/links/','/tip/','/next/','/gen/','/tc/','/stageae/','/winners/','/playlist/','/twinkle-toes/','/not-a-page-123']
+U='http://127.0.0.1:8123'; J='http://127.0.0.1:8124'; CK=open('checks.js').read(); tag=sys.argv[1]; dev=sys.argv[2] if len(sys.argv)>2 else None
+PG=['/','/links/','/tip/','/next/','/gen/','/tc/','/stageae/','/winners/','/playlist/','/twinkle-toes/','/not-a-page-123','JG/links/']
 o=webdriver.SafariOptions()
 if dev:
     o.set_capability('platformName','iOS'); o.set_capability('safari:useSimulator',True); o.set_capability('safari:deviceUDID',dev)
-d=webdriver.Safari(options=o); d.set_page_load_timeout(60); os.makedirs('out',exist_ok=True); R=[]
+d=None
+for k in range(5):
+    try: d=webdriver.Safari(options=o); break
+    except Exception as e: print('retry',str(e)[:120],flush=True); os.system('pkill -x safaridriver'); time.sleep(15)
+d.set_page_load_timeout(60); os.makedirs('out',exist_ok=True); R=[]
 print(tag,d.capabilities.get('browserVersion'),d.capabilities.get('platformName'),d.capabilities.get('safari:platformVersion'),d.capabilities.get('safari:deviceName'),flush=True)
 js=d.execute_script
 for size in ([None] if dev else [(1440,900),(1024,760),(500,850)]):
@@ -15,10 +19,10 @@ for size in ([None] if dev else [(1440,900),(1024,760),(500,850)]):
     for pg in PG:
         r={'where':tag,'engine':'safari','page':pg}
         try:
-            d.get(U+pg); time.sleep(1.5); H=js('return document.documentElement.scrollHeight')
+            d.get(J+pg[2:] if pg.startswith('JG') else U+pg); time.sleep(1.5); H=js('return document.documentElement.scrollHeight')
             for y in range(0,H,700): js('window.scrollTo(0,arguments[0])',y); time.sleep(.09)
             time.sleep(1); js('window.scrollTo(0,0)'); time.sleep(.5); r.update(js(CK)); w=r['w']
-            n=pg.strip('/') or 'home'; d.save_screenshot(f'out/{tag}-safari-{n}-{w}.png')
+            n=pg.strip('/').replace('/','_') or 'home'; d.save_screenshot(f'out/{tag}-safari-{n}-{w}.png')
             if pg=='/':
                 j={}; nav='.subnav' if w<761 else '.nav'
                 for x in('shows','band','music','merch','fans','pushletter'):

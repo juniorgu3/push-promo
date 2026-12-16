@@ -1,7 +1,7 @@
 name: Device Lab
 # Opens the live band site in real browsers on Mac, Windows, Linux, iPhone, iPad and Android. Reads only: sign-ups are faked, visit counts are blocked.
 on: { push: { branches: [device-lab] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   engines:
     strategy:
@@ -20,10 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q playwright==1.63.0 && python -m playwright install --with-deps ${{ matrix.i }}
-      - run: python lab.py ${{ matrix.tag }} ${{ matrix.b }} ${{ matrix.full }}
-      - uses: actions/upload-artifact@v4
+      - shell: bash
+        run: |
+          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
+          python lab.py ${{ matrix.tag }} ${{ matrix.b }} ${{ matrix.full }}
+      - name: Save pictures
         if: always()
-        with: { name: "${{ matrix.tag }}-${{ strategy.job-index }}", path: out }
+        shell: bash
+        run: |
+          [ -d out ] || exit 0; cd out; git init -q -b r; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm shots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/lab/${{ matrix.tag }}-${{ strategy.job-index }}
   apple:
     runs-on: macos-latest
     timeout-minutes: 45
@@ -33,21 +39,28 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q selenium
       - run: sudo safaridriver --enable && sw_vers
-      - run: python safari.py mac
+      - run: |
+          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
+          python safari.py mac
+          pkill -x safaridriver || true
       - name: iPhone and iPad simulators
         if: always()
         run: |
+          python proxy.py band https://www.juniorandthepush.com 8123 & python proxy.py jg https://juniorguthrie.com 8124 & sleep 3
           xcrun simctl list devices available | grep -E 'iOS|iPhone|iPad' | head -40
           pick(){ xcrun simctl list devices available -j | python3 -c "import json,sys,re;d=json.load(sys.stdin)['devices'];r=sorted((k for k in d if 'iOS' in k),key=lambda k:[int(x) for x in re.findall(r'\d+',k.split('iOS')[-1])]);m=[x for k in r for x in d[k] if re.search(sys.argv[1],x['name'])];print(m[-1]['udid'] if m else '')" "$1"; }
           for x in "iphone:iPhone.*Pro$" "ipad:iPad"; do
             u=$(pick "${x#*:}"); echo "${x%%:*} $u"; xcrun simctl boot "$u"; xcrun simctl bootstatus "$u" -b >/dev/null; sleep 10
             python safari.py "${x%%:*}" "$u" || true
-            xcrun simctl openurl "$u" "https://www.juniorandthepush.com/?src=device-test"; sleep 12; xcrun simctl io "$u" screenshot "out/${x%%:*}-device.png"
-            xcrun simctl shutdown "$u"
+            xcrun simctl openurl "$u" "http://127.0.0.1:8123/links/"; sleep 12; xcrun simctl io "$u" screenshot "out/${x%%:*}-device.png"
+            xcrun simctl shutdown "$u"; pkill -x safaridriver || true; sleep 10
           done
-      - uses: actions/upload-artifact@v4
+      - name: Save pictures
         if: always()
-        with: { name: apple, path: out }
+        shell: bash
+        run: |
+          [ -d out ] || exit 0; cd out; git init -q -b r; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm shots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/lab/apple
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -61,6 +74,9 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_7, disable-animations: false, script: "bash android.sh android-phone" }
-      - uses: actions/upload-artifact@v4
+      - name: Save pictures
         if: always()
-        with: { name: android, path: out }
+        shell: bash
+        run: |
+          [ -d out ] || exit 0; cd out; git init -q -b r; git config user.name lab; git config user.email lab@users.noreply.github.com; git add -A; git commit -qm shots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/lab/android
