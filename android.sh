@@ -1,0 +1,8 @@
+set -x
+adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run --disable-notifications --remote-allow-origins=*" > /data/local/tmp/chrome-command-line'
+adb shell am set-debug-app --persistent com.android.chrome; adb shell am force-stop com.android.chrome
+adb shell dumpsys package com.android.chrome | grep versionName | head -1; adb shell getprop ro.build.version.release
+adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d about:blank; sleep 12
+adb exec-out screencap -p > out/android-first.png
+adb forward tcp:9222 localabstract:chrome_devtools_remote; curl -s http://127.0.0.1:9222/json/version
+python lab.py "$1" chrome android; adb exec-out screencap -p > "out/$1-device.png"
