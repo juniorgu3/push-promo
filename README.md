@@ -21,13 +21,14 @@ Show promo kit for Junior and The Push, Push Lite and Junior Guthrie. The weekly
 - `kit/filmify.py in.mp4 out.mp4`: run LAST on every finished band video for the subtle cracks, dust and pops (builds its cached overlay into `kit/assets/film/` on first use, about 25 s).
 - Weekly label runs, reel_card.py / reel_kit.py builds, video-use edits and one-off reels all go through these two. A reel without them isn't done.
 
-## Dig, cut, check (every job with raw footage)
+## Dig, edit, check (every job with raw footage)
 
-1. `python3 kit/dig.py FOLDER --out digs/<date>`: searches raw clips for laughs, crowd, singing, guitar, drums and talking, and makes numbered sheets of the best moments. Leaves out swearing and Junction Tavern.
-2. `python3 kit/cut.py digs/<date>/moments.json out.mp4 --picks 4,11,5 --song song.m4a`: cuts the picks on the beat. Never slows a clip down to fill time.
-3. `python3 kit/smooth_check.py out.mp4 --song`: finds stutter, freezes, off-beat cuts and sound jumps. Fix them before look.py and filmify.py.
+1. `python3 kit/dig.py FOLDER --out digs/<date>`: finds jokes, talk, motion, crowd, singing, guitar and drums. Makes numbered sheets plus script.txt (what was said). Add `--deep` to read every word. Leaves out swearing it hears, and Junction Tavern.
+2. Talk and comedy: `python3 kit/studio.py plan.json out.mp4` for captions (6 styles), camera moves, transitions, sound effects, look and film. Song cuts: `python3 kit/cut.py`, which cuts on the beat and never slows a clip to fill time.
+3. `python3 kit/smooth_check.py out.mp4` (`--song` for song cuts), then check_reel.py.
 
-Why: the Twinkle Toes animated video (Dec 12 2026) stretched 24 fps clips into a 30 fps video, and it stuttered.
+Type captions from the real words, never straight from speech recognition. Style "rig" is the house look; the other five need Junior's OK first.
+Fonts: SIL OFL or Apache (kit/fonts/licenses). Sounds: CC0, from SFX Kit by Wyzowl. Needs pip: ai-edge-litert faster-whisper librosa opencv-python-headless pillow numpy.
 
 ## Check every Reel before it goes to Junior
 

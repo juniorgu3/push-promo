@@ -42,6 +42,7 @@ if a.song and len(y) and cuts:
 db = lambda p, q: 20 * np.log10(np.sqrt(np.mean(y[max(int(p * 22050), 0):int(q * 22050)] ** 2) + 1e-9) + 1e-6)
 if len(y):
     for x in cuts:
+        if x < fps * .7: continue                                                # sound is meant to start after the cover card
         j = db(x / fps, x / fps + .25) - db(x / fps - .25, x / fps)
         if abs(j) >= 9 and max(db(x / fps, x / fps + .25), db(x / fps - .25, x / fps)) > -45: bad.append((x, 'JOLT', f'sound jumps {j:+.0f} dB'))
 for i, k, m in sorted(bad): print(f'{t(i):>7}  {k:9} {m}')
