@@ -1,6 +1,132 @@
 {
  "rule": "A clip is marked used only after its reel is approved and scheduled. pathname = drive:<id>.",
- "used": [],
+ "used": [
+  {
+   "pathname": "drive:1i0MYmRLFGJwDZFhzWo6tiYjRy2N2yHzt",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1_3tPI07kJnwhF8wFw8Re-8jBxBNMi5Fj",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:14ER7Ke9EUHFQGlRDGA92lYaDtis97VDB",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:13kaptdf8nRoaiu6hfoV5ABW_ur00demg",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1BJ1a8ZD0-JFF6uWlltM89Qp0pjQIon9j",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1bB61OFZ_HfDgu3gwgS9znuBwYZ_lfiEs",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1CJKEqTJWfjBa8mmhpoWPxRcjZyMcQFOZ",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1863L7WOB-sxSTvkysSIBEV8xyZqMCYdX",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1GRPSgKbb6EDqvx7NFHV2E7aw9ijiqGBc",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:1zAJritFMPACnqOnX-uw2IA63AW1j9uPc",
+   "post": "liz-1-the-mic-run",
+   "scheduled": "2026-12-18"
+  },
+  {
+   "pathname": "drive:13-ipPki4Xr5nmvd9jUktiyPDSBydU5cG",
+   "post": "liz-2-interview-night",
+   "scheduled": "2026-12-23"
+  },
+  {
+   "pathname": "drive:1EKDO4aAR9OOWpEGxsjEgXp3xweTwvY_E",
+   "post": "liz-2-interview-night",
+   "scheduled": "2026-12-23"
+  },
+  {
+   "pathname": "drive:1PesJPkQ_z07_vCf2WYgs4YHV6zwWkDkA",
+   "post": "liz-2-interview-night",
+   "scheduled": "2026-12-23"
+  },
+  {
+   "pathname": "drive:1CJKEqTJWfjBa8mmhpoWPxRcjZyMcQFOZ",
+   "post": "liz-2-interview-night",
+   "scheduled": "2026-12-23"
+  },
+  {
+   "pathname": "drive:1yEbKbRpyN4joXMNs9d4iy7lHSoSXOdOd",
+   "post": "liz-2-interview-night",
+   "scheduled": "2026-12-23"
+  },
+  {
+   "pathname": "drive:1zAJritFMPACnqOnX-uw2IA63AW1j9uPc",
+   "post": "liz-2-interview-night",
+   "scheduled": "2026-12-23"
+  },
+  {
+   "pathname": "drive:1SStjRibcYksZFcopcw025DtlXOiiYsga",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:11yOWDjlBnL7o70xS7ZZ1aVoOt4O6OXuB",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1bB61OFZ_HfDgu3gwgS9znuBwYZ_lfiEs",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1CJKEqTJWfjBa8mmhpoWPxRcjZyMcQFOZ",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1GXJnyLFuetCPjhGSQbu1GXo5i6LlYBuj",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1Ae4AaFeLzsL0bYEv7NOA7acJocThV46j",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1rKHx52B2IudZ99CkEUCWsS2X1_l5zA3W",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1sjzXEaXLZpVEnr6nalcDT0pOD0T-0SC5",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  },
+  {
+   "pathname": "drive:1zAJritFMPACnqOnX-uw2IA63AW1j9uPc",
+   "post": "liz-3-twinkle-toes-spotted",
+   "scheduled": "2026-12-22"
+  }
+ ],
  "planned_2026-12-06": [
   {
    "pathname": "drive:1nI0fVfhJVnVZLyVpvzB-2LfYdGhL5MHf",
