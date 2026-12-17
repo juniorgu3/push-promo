@@ -355,6 +355,27 @@
 "f": "renders/2026-12-17-triblive/band-trib-twinkle-toes-story.jpg",
 "b": 546125,
 "at": "2026-12-17T13:02:00-05:00"
+},
+{
+"k": "photo",
+"t": "River's Edge poster",
+"f": "renders/2026-12-17-rivers-edge/junior-rivers-edge-feed.jpg",
+"b": 364389,
+"at": "2026-12-21T18:00:00-05:00"
+},
+{
+"k": "photo",
+"t": "River's Edge, tomorrow story",
+"f": "renders/2026-12-17-rivers-edge/junior-rivers-edge-tomorrow-story.jpg",
+"b": 476612,
+"at": "2026-12-22T18:00:00-05:00"
+},
+{
+"k": "photo",
+"t": "River's Edge, tonight story",
+"f": "renders/2026-12-17-rivers-edge/junior-rivers-edge-tonight-story.jpg",
+"b": 464930,
+"at": "2026-12-23T11:00:00-05:00"
 }
 ]
 }
