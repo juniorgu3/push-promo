@@ -11,7 +11,8 @@ The page reads renders/saver/saver.json straight from main, so no site deploy is
   python3 kit/saver.py list | check
 
 Times are Eastern. Leave --at out if it is approved but has no post date yet.
-Adding the same file again updates it, so a moved post never shows twice.
+Adding the same file again updates it: its title, time and cover stay unless you give new ones.
+Use --at none to clear a date.
 """
 import argparse, json, os, re, subprocess, sys
 from datetime import datetime
@@ -25,10 +26,11 @@ def load(): return json.load(open(LIST))
 def save(d):
     d['updated'] = datetime.now(ET).strftime('%Y-%m-%d')
     with open(LIST, 'w') as f: json.dump(d, f, indent=0, ensure_ascii=False); f.write('\n')
-def rel(p):
+def rel(p, must=True):
     a = os.path.abspath(p if os.path.isabs(p) or os.path.exists(p) else os.path.join(ROOT, p))
     r = os.path.relpath(a, ROOT)
-    if r.startswith('..') or not os.path.isfile(a): sys.exit(f'FAIL: not a file in this repo: {p}')
+    if must and (r.startswith('..') or not os.path.isfile(a)): sys.exit(f'FAIL: not a file in this repo: {p}')
+    if must and not re.fullmatch(r'[\w./-]+', r, re.A): sys.exit(f'FAIL: rename it using only letters, numbers, - and _: {r}')
     return r
 def problems(i):
     out = []
@@ -49,25 +51,34 @@ a.add_argument('cmd', choices=['add', 'remove', 'list', 'check'])
 for o in ('title', 'at', 'file', 'cover'): a.add_argument('--' + o)
 a = a.parse_args(); d = load(); items = d['items']
 if a.cmd == 'add':
-    if not a.title or not a.file: sys.exit('FAIL: --title and --file are needed')
+    if not a.file: sys.exit('FAIL: --file is needed')
     f = rel(a.file); video = f.lower().endswith(('.mp4', '.mov'))
     if not video and not f.lower().endswith(('.jpg', '.jpeg', '.png')): sys.exit('FAIL: use mp4, mov, jpg or png')
-    i = dict(k='video' if video else 'photo', t=a.title, f=f, b=os.path.getsize(os.path.join(ROOT, f)))
-    if a.at: i['at'] = datetime.strptime(a.at, '%Y-%m-%d %H:%M').replace(tzinfo=ET).isoformat()
+    was = next((x for x in items if x['f'] == f), {})
+    if not (a.title or was): sys.exit('FAIL: --title is needed')
+    i = dict(k='video' if video else 'photo', t=a.title or was['t'], f=f, b=os.path.getsize(os.path.join(ROOT, f)))
+    if a.at and a.at != 'none': i['at'] = datetime.strptime(a.at, '%Y-%m-%d %H:%M').replace(tzinfo=ET).isoformat()
+    elif not a.at and was.get('at'): i['at'] = was['at']
     if video:
         if a.cover: i['c'] = rel(a.cover)
+        elif was.get('c'): i['c'] = was['c']
         else:
-            i['c'] = 'renders/saver/' + os.path.splitext(os.path.basename(f))[0] + '-poster.jpg'
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2', '-i', os.path.join(ROOT, f), '-frames:v', '1', '-q:v', '3', os.path.join(ROOT, i['c'])], check=True)
+            i['c'] = 'renders/saver/' + re.sub(r'[^\w-]+', '-', os.path.splitext(f)[0].removeprefix('renders/')) + '-poster.jpg'
+            for t in ('2', '0'):
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', t, '-i', os.path.join(ROOT, f), '-frames:v', '1', '-q:v', '3', os.path.join(ROOT, i['c'])])
+                if os.path.exists(os.path.join(ROOT, i['c'])): break
     bad = problems(i)
     if bad: sys.exit('FAIL: ' + '; '.join(bad))
-    old = [x for x in items if x['f'] == f]; items[:] = [x for x in items if x['f'] != f] + [i]
-    save(d); print('updated' if old else 'added', '|', i['t'], '|', i.get('at', 'no date yet'), '\nNow commit renders/saver and the media, and push to main.')
+    items[:] = [x for x in items if x['f'] != f] + [i]
+    save(d); print('updated' if was else 'added', '|', i['t'], '|', i.get('at', 'no date yet'), '\nNow commit renders/saver and the media, and push to main.')
 elif a.cmd == 'remove':
-    f = a.file or ''; n = len(items); items[:] = [x for x in items if x['f'] != f]; save(d); print('removed', n - len(items))
+    f = rel(a.file or '', False); n = len(items); items[:] = [x for x in items if x['f'] != f]
+    if n == len(items): sys.exit(f'FAIL: not on the list: {f}. Run list to see the paths.')
+    save(d); print('removed', f)
 else:
     bad = 0
+    tracked = set(subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, text=True).stdout.splitlines())
     for i in sorted(items, key=lambda x: x.get('at', '9')):
-        p = problems(i); bad += bool(p)
+        p = problems(i) + [f'not committed: {i[k]}' for k in ('f', 'c') if k in i and i[k] not in tracked]; bad += bool(p)
         if a.cmd == 'list' or p: print(i.get('at', 'no date')[:16], i['k'], i['t'], '|', i['f'], '|', '; '.join(p))
     dup = len(items) - len({i['f'] for i in items}); print(f'{len(items)} items, {bad + dup} problems'); sys.exit(bool(bad + dup))

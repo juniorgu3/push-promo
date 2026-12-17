@@ -48,7 +48,7 @@ python3 kit/saver.py check
 ```
 
 - Commit the media and `renders/saver/`, then push to main. The page shows it within about 5 minutes; no site deploy.
-- Times are Eastern. No date yet? Leave `--at` off. Post moved? Run add again with the new time. Cancelled? `remove --file ...`.
+- Times are Eastern. No date yet? Leave `--at` off. Post moved? Run add again with the new time; the title and cover stay. Cancelled? `remove --file ...`.
 - Finished, approved pieces only: no drafts, nothing he turned down, no Junction Tavern footage, and nothing from personal accounts. All three acts count.
 - A daily scheduled task, "Photo Saver daily catch-up", adds anything a chat missed.
 
