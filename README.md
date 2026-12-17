@@ -37,6 +37,21 @@ Fonts: SIL OFL or Apache (kit/fonts/licenses). Sounds: CC0, from SFX Kit by Wyzo
 
 Measures size, frame rate, loudness, sound to the end, still cover, text position and caption wording, then makes a crop sheet and a side-by-side with the best post of its kind (`learnings/winners.json`). FAIL = fix it. LOOK = check by eye. Needs ffmpeg, tesseract, Pillow and numpy.
 
+## Photo Saver: add every approved video and photo (Junior, Dec 17 2026)
+
+`fans.juniorandthepush.com/save` is where Junior saves finished videos and photos straight to his iPhone Photos. **The moment he approves or you schedule a piece, add it. Never wait for him to ask.**
+
+```
+python3 kit/saver.py add --title "Tequila Cowboy poster" --at "2026-12-21 11:00" --file renders/<date>/poster.jpg
+python3 kit/saver.py add --title "The Mic Run" --at "2026-12-17 18:00" --file renders/<date>/reel.mp4 --cover renders/<date>/reel-cover.jpg
+python3 kit/saver.py check
+```
+
+- Commit the media and `renders/saver/`, then push to main. The page shows it within about 5 minutes; no site deploy.
+- Times are Eastern. No date yet? Leave `--at` off. Post moved? Run add again with the new time. Cancelled? `remove --file ...`.
+- Finished, approved pieces only: no drafts, nothing he turned down, no Junction Tavern footage, and nothing from personal accounts. All three acts count.
+- A daily scheduled task, "Photo Saver daily catch-up", adds anything a chat missed.
+
 ## Posting from the cloud
 
 Files committed here are public at:
