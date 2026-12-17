@@ -67,16 +67,32 @@ def check_cover(f, cover):
     if not cover: say('LOOK', 'Cover image', 'no --cover given; export the card as its own 1080x1920 image'); return
     im = Image.open(cover).convert('L')
     say('PASS' if im.size == (1080, 1920) else 'FAIL', 'Cover image size', f'{im.size[0]}x{im.size[1]}')
+    # A logo-only cover can't be told apart on the profile grid (Dec 17 2026: Junior couldn't find Rig Check). It needs a title.
+    if run('which', 'tesseract').returncode: say('LOOK', 'Cover has a title', 'tesseract missing, check by eye')
+    else:
+        w = cover_title(Image.open(cover).convert('RGB'))
+        say('PASS' if w else 'FAIL', 'Cover has a title', ' '.join(w) if w else 'only the logo or tagline could be read; add the video\'s title in big type')
     d2 = np.abs(np.asarray(im.resize((54, 96), Image.BOX), float) - g[0]).mean()
     say('PASS' if d2 < 14 else 'LOOK', 'Cover matches first frame', f'difference {d2:.1f}')
 
-def words(im):
+def words(im, psm='11'):
     b = io.BytesIO(); im.save(b, 'PNG')
-    r = subprocess.run(['tesseract', '-', '-', '--psm', '11', 'tsv'], input=b.getvalue(), capture_output=True)
+    r = subprocess.run(['tesseract', '-', '-', '--psm', psm, 'tsv'], input=b.getvalue(), capture_output=True)
     for w in csv.DictReader(io.StringIO(r.stdout.decode('utf8', 'ignore')), delimiter='\t', quoting=csv.QUOTE_NONE):
         t = (w.get('text') or '').strip()
         if len(re.sub(r'[^A-Za-z0-9]', '', t)) >= 3 and float(w['conf']) >= 80:
             x, y, ww, h = (int(w[k]) for k in ('left', 'top', 'width', 'height')); yield t, (x, y, x + ww, y + h)
+
+BRAND = {'junior', 'and', 'the', 'push', 'almost', 'legendary', 'lite', 'guthrie'}
+def cover_title(im):
+    """Big words on the cover that aren't the logo or tagline. Reads it plain, then as white-only type."""
+    white = Image.fromarray(np.where(np.asarray(im).min(2) > 225, 0, 255).astype('uint8')).convert('RGB')
+    best = []
+    for v in (im, white):
+        for psm in ('6', '11'):
+            got = [w for w, b in words(v, psm) if b[3] - b[1] >= 60 and re.sub(r'[^a-z0-9]', '', w.lower()) not in BRAND]
+            if len(got) > len(best): best = got
+    return best
 
 def check_text(f, dur, step):
     if run('which', 'tesseract').returncode: say('LOOK', 'Text in the safe box', 'tesseract missing, check the crops by eye'); return
