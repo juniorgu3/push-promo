@@ -32,8 +32,8 @@ def grab(t):
     r=subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i',V,'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return Image.frombytes('RGB',(1920,1080),r)
 # cover card
-c=stage(grab(13.9),13.9,690).convert('RGBA')
-els=[shift(K.image(LOGO,250,516)),shift(K.hero('RUDOLPH HAD A SON.',106,'#FFFFFF',664,off=7)),shift(K.small('ALMOST LEGENDARY',30,756))]
+c=stage(grab(13.9),13.9,725).convert('RGBA')
+els=[shift(K.image(LOGO,250,516)),shift(K.hero('RUDOLPH HAD A SON.',106,'#FFFFFF',728,off=7)),shift(K.small('ALMOST LEGENDARY',30,590))]
 for e in els:
     K.check_safe(e,'cover'); s=Image.new('RGBA',e.size,(0,0,0,0)); s.putalpha(e.split()[3].filter(ImageFilter.GaussianBlur(16)).point(lambda v:v*170//255)); c.alpha_composite(s); c.alpha_composite(e)
 COVER=c.convert('RGB'); COVER.save(os.path.join(R,'band-rudolph-had-a-son-cover.jpg'),quality=95)
