@@ -22,16 +22,6 @@
 },
 {
 "k": "video",
-"t": "Interview Night",
-"f": "renders/2026-12-17-liz/liz-2-interview-night.mp4",
-"c": "renders/2026-12-17-liz/liz-2-interview-night-cover.jpg",
-"b": 30800589,
-"at": "2026-12-18T18:00:00-05:00",
-"s": "next",
-"w": "Fri Dec 18, 6 PM"
-},
-{
-"k": "video",
 "t": "Twinkle Toes Spotted",
 "f": "renders/2026-12-17-liz/liz-3-twinkle-toes-spotted.mp4",
 "c": "renders/2026-12-17-liz/liz-3-twinkle-toes-spotted-cover.jpg",
@@ -77,26 +67,6 @@
 "at": "2026-12-29T20:00:00-05:00",
 "s": "next",
 "w": "Tue Dec 29, 8 PM"
-},
-{
-"k": "video",
-"t": "Rudolph had a son",
-"f": "renders/2026-12-16-twinkle-story/band-rudolph-had-a-son.mp4",
-"c": "renders/2026-12-16-twinkle-story/band-rudolph-had-a-son-cover.jpg",
-"b": 19889325,
-"at": "2026-12-17T12:00:00-05:00",
-"s": "done",
-"w": "Dec 17"
-},
-{
-"k": "video",
-"t": "Stage AE commercial",
-"f": "renders/2026-12-13-stageae/band-stageae-dec20-commercial-v27.mp4",
-"c": "renders/2026-12-13-stageae/band-stageae-dec20-cover-v20.jpg",
-"b": 70307778,
-"at": "2026-12-14T12:00:00-05:00",
-"s": "done",
-"w": "Dec 14"
 },
 {
 "k": "video",
@@ -376,6 +346,38 @@
 "f": "renders/2026-12-17-rivers-edge/junior-rivers-edge-tonight-story.jpg",
 "b": 464930,
 "at": "2026-12-23T11:00:00-05:00"
+},
+{
+"k": "video",
+"t": "Danger Show: Twinkle Toes story",
+"f": "renders/2026-12-17-liz/danger-made-no-sense.mp4",
+"b": 33285525,
+"at": "2026-12-18T12:00:00-05:00",
+"c": "renders/2026-12-17-liz/danger-made-no-sense-cover.jpg"
+},
+{
+"k": "video",
+"t": "Interview Night",
+"f": "renders/2026-12-17-liz/interview-night-v2.mp4",
+"b": 37412346,
+"at": "2026-12-18T18:00:00-05:00",
+"c": "renders/2026-12-17-liz/interview-night-v2-cover.jpg"
+},
+{
+"k": "video",
+"t": "Rudolph had a son",
+"f": "renders/2026-12-16-twinkle-story/band-rudolph-had-a-son.mp4",
+"b": 19889325,
+"at": "2026-12-17T10:10:00-05:00",
+"c": "renders/2026-12-16-twinkle-story/band-rudolph-had-a-son-cover.jpg"
+},
+{
+"k": "video",
+"t": "Stage AE commercial",
+"f": "renders/2026-12-13-stageae/band-stageae-dec20-commercial-v27.mp4",
+"b": 70307778,
+"at": "2026-12-14T20:00:00-05:00",
+"c": "renders/2026-12-13-stageae/band-stageae-dec20-cover-v20.jpg"
 }
 ]
 }
