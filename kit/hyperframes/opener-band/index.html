@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "BS"; src: url(assets/bs900.woff2) format("woff2"); font-weight: 900; }
+      @font-face { font-family: "InterB"; src: url(assets/inter700.woff2) format("woff2"); font-weight: 700; }
+      :root { --ground: #0d0e10; --silver: #c9cdd2; --red: #c8102e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      /* photo: band walks up from the bottom, sky melts into the dark base */
+      #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #photo img {
+        position: absolute; height: 1180px; width: auto;
+        left: 50%; bottom: 0; transform-origin: 48% 70%;
+        margin-left: -855px; /* centers the band (band center ~48% of photo width) */
+        filter: saturate(0.82) contrast(1.06) brightness(0.92);
+      }
+      #photo::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(to bottom, var(--ground) 0%, var(--ground) 40.5%, rgba(13,14,16,0.5) 54%, rgba(13,14,16,0) 66%, rgba(13,14,16,0) 88%, rgba(13,14,16,0.6) 100%);
+      }
+
+      /* logo + light sweep masked to the logo shape */
+      #logoWrap { position: absolute; left: 220px; top: 262px; width: 640px; height: 434px; }
+      #logo { width: 640px; height: 434px; display: block; }
+      #shine {
+        position: absolute; inset: 0;
+        -webkit-mask: url(assets/logo.png) center / contain no-repeat; mask: url(assets/logo.png) center / contain no-repeat;
+        background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 60%);
+        background-size: 300% 100%; background-position: 150% 0;
+        mix-blend-mode: screen;
+      }
+
+      #rule { position: absolute; left: 390px; top: 716px; width: 300px; height: 8px; background: var(--red); transform-origin: 50% 50%; }
+      #tag {
+        position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 738px; text-align: center;
+        font-family: "BS"; font-weight: 900; font-size: 76px; letter-spacing: 0.04em; color: var(--silver);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div id="photo" class="clip" data-start="0" data-duration="6" data-track-index="0"><img id="band" data-layout-allow-overflow src="assets/band.jpg" alt="Junior and The Push" /></div>
+      <div id="logoWrap" class="clip" data-start="0" data-duration="6" data-track-index="1">
+        <img id="logo" src="assets/logo.png" alt="Junior and The Push logo" />
+        <div id="shine"></div>
+      </div>
+      <div id="rule" class="clip" data-start="0" data-duration="6" data-track-index="2"></div>
+      <div id="tag" class="clip" data-start="0" data-duration="6" data-track-index="3" aria-label="Almost Legendary"><span class="ch" style="display:inline-block">A</span><span class="ch" style="display:inline-block">L</span><span class="ch" style="display:inline-block">M</span><span class="ch" style="display:inline-block">O</span><span class="ch" style="display:inline-block">S</span><span class="ch" style="display:inline-block">T</span><span class="ch" style="display:inline-block">&nbsp;</span><span class="ch" style="display:inline-block">L</span><span class="ch" style="display:inline-block">E</span><span class="ch" style="display:inline-block">G</span><span class="ch" style="display:inline-block">E</span><span class="ch" style="display:inline-block">N</span><span class="ch" style="display:inline-block">D</span><span class="ch" style="display:inline-block">A</span><span class="ch" style="display:inline-block">R</span><span class="ch" style="display:inline-block">Y</span></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // photo: fade up and slow push-in the whole film
+            tl.fromTo("#band", { scale: 1.0 }, { scale: 1.08, duration: 6, ease: "none" }, 0);
+      // logo lands
+      tl.fromTo("#logoWrap", { opacity: 0, scale: 1.18, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 0.1);
+      // chrome sweep
+      tl.fromTo("#shine", { backgroundPosition: "150% 0" }, { backgroundPosition: "-50% 0", duration: 0.9, ease: "power2.inOut" }, 1.15);
+      // red rule wipes out from center
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 1.3);
+      // tagline tracks in
+      tl.fromTo("#tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 1.5);
+      tl.fromTo("#tag .ch", { x: (i, el, all) => (i - (all.length - 1) / 2) * 16 }, { x: 0, duration: 0.8, ease: "power3.out" }, 1.5);
+      // hold, then everything dips to black at the end
+      tl.to(["#logoWrap", "#rule", "#tag"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.5);
+      tl.to("#band", { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.55);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
