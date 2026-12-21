@@ -1,42 +1,54 @@
 {
-  "measured": "2026-12-13",
-  "rule": "Real numbers only, copied from hooks.json. Re-rank in the weekly results run. Compare a post with others of its own kind on the same platform.",
-  "winners": [
-    {
-      "key": "rig",
-      "name": "Rig Check",
-      "kind": "personality",
-      "date": "2026-12-03",
-      "file": "renders/2026-12-02/band-rig-check-reel-v7.mp4",
-      "facebook_views": 1175,
-      "facebook_avg_watch_s": 9,
-      "instagram_views": 146,
-      "instagram_avg_watched_pct": 63.9,
-      "why": "Real talking with captions from the first second, quick cuts, show details saved for the end. Most Facebook views and the highest Instagram watch rate logged."
-    },
-    {
-      "key": "live",
-      "name": "Saturday at Generations. Nobody sat down.",
-      "kind": "live moment",
-      "date": "2026-12-08",
-      "file": "renders/2026-12-08-generations-ab/band-generations-the-push.mp4",
-      "facebook_views": 928,
-      "facebook_avg_watch_s": 9,
-      "instagram_views": 221,
-      "instagram_avg_watched_pct": 21.0,
-      "why": "Packed room first, quick cuts on the beat, each member gets a card, then the whole band with the crowd in front. Don't copy its slow logo opening: 76% skipped it on Instagram. Hold the cover card half a second, then go straight to the room."
-    },
-    {
-      "key": "release",
-      "name": "Twinkle Toes. Out now.",
-      "kind": "release",
-      "date": "2026-12-11",
-      "file": "renders/2026-12-11/band-twinkle-toes-out-now.mp4",
-      "facebook_views": 850,
-      "facebook_avg_watch_s": 10,
-      "instagram_views": 287,
-      "instagram_avg_watched_pct": 22.2,
-      "why": "Studio banter carries it, and the song card only lands at the end."
-    }
-  ]
+ "measured": "2026-12-20",
+ "rule": "Real numbers only, copied from hooks.json. Re-rank in the weekly results run. Compare a post with others of its own kind on the same platform.",
+ "winners": [
+  {
+   "key": "rig",
+   "name": "Rig Check",
+   "kind": "personality",
+   "date": "2026-12-03",
+   "file": "renders/2026-12-02/band-rig-check-reel-v7.mp4",
+   "facebook_views": 1175,
+   "facebook_avg_watch_s": 9,
+   "instagram_views": 146,
+   "instagram_avg_watched_pct": 63.9,
+   "why": "Real talking with captions from the first second, quick cuts, show details saved for the end. Most Facebook views and the highest Instagram watch rate logged."
+  },
+  {
+   "key": "live",
+   "name": "Saturday at Generations. Nobody sat down.",
+   "kind": "live moment",
+   "date": "2026-12-08",
+   "file": "renders/2026-12-08-generations-ab/band-generations-the-push.mp4",
+   "facebook_views": 928,
+   "facebook_avg_watch_s": 9,
+   "instagram_views": 221,
+   "instagram_avg_watched_pct": 21.0,
+   "why": "Packed room first, quick cuts on the beat, each member gets a card, then the whole band with the crowd in front. Don't copy its slow logo opening: 76% skipped it on Instagram. Hold the cover card half a second, then go straight to the room."
+  },
+  {
+   "key": "release",
+   "name": "Twinkle Toes. Out now.",
+   "kind": "release",
+   "date": "2026-12-11",
+   "file": "renders/2026-12-11/band-twinkle-toes-out-now.mp4",
+   "facebook_views": 850,
+   "facebook_avg_watch_s": 10,
+   "instagram_views": 287,
+   "instagram_avg_watched_pct": 22.2,
+   "why": "Studio banter carries it, and the song card only lands at the end."
+  },
+  {
+   "key": "talk",
+   "name": "Interview at 9. Walmart at 8:33. (The Mic Run)",
+   "kind": "personality (story)",
+   "date": "2026-12-17",
+   "file": "renders/2026-12-17-liz/",
+   "facebook_views": 839,
+   "facebook_avg_watch_s": 13,
+   "instagram_views": 162,
+   "instagram_avg_watched_pct": 54.6,
+   "why": "A real day told in two time stamps, then the guys talking. Best Instagram watch rate since Rig Check (54.6%) and the longest Facebook watch time logged (13 s)."
+  }
+ ]
 }
