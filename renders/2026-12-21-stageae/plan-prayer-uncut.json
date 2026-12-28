@@ -1,0 +1,158 @@
+{
+ "style": "rig",
+ "look": "western",
+ "film": true,
+ "cover": {
+  "text": "THE STEELERS|PRAYER",
+  "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+  "at": 0.3
+ },
+ "music": null,
+ "sfx": "ends",
+ "shots": [
+  {
+   "clip": "footage/stageae-1220/C021-intro-vert.mp4",
+   "in": 1.2,
+   "out": 4.8,
+   "lines": [
+    [
+     1.3,
+     3.4,
+     "What's up with the rosary in here? Come up for a minute?"
+    ],
+    [
+     4.1,
+     4.8,
+     "Get the hell up here."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-intro-vert.mp4",
+   "in": 25.3,
+   "out": 43.6,
+   "lines": [
+    [
+     25.3,
+     27.9,
+     "How you guys doing?"
+    ],
+    [
+     30.0,
+     31.6,
+     "You guys ready for Christmas?"
+    ],
+    [
+     33.3,
+     37.8,
+     "I told the wife the Christmas present we need today is for us to beat Baltimore today."
+    ],
+    [
+     38.3,
+     43.5,
+     "So I know we're all going to go home happy, except for some of these people here in them purple jerseys."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true,
+   "punch": "BALTIMORE"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 2.0,
+   "out": 10.0,
+   "lines": [
+    [
+     2.0,
+     4.4,
+     "We do a prayer up here every Sunday"
+    ],
+    [
+     6.5,
+     9.9,
+     "so let's do it now"
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 11.2,
+   "out": 22.2,
+   "lines": [
+    [
+     11.3,
+     13.5,
+     "Dear Father, Art Rooney in heaven,"
+    ],
+    [
+     14.2,
+     17.3,
+     "Heinz Field be thy name, thy kingdom come,"
+    ],
+    [
+     17.6,
+     21.9,
+     "six Super Bowls won on earth, right here in Pittsburgh."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "punch": "PITTSBURGH"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 22.6,
+   "out": 33.0,
+   "lines": [
+    [
+     22.8,
+     25.3,
+     "Give us this day a Primanti sandwich"
+    ],
+    [
+     25.4,
+     27.7,
+     "and forgive us our penalties"
+    ],
+    [
+     27.8,
+     30.4,
+     "as we forgive those who try to beat us"
+    ],
+    [
+     30.5,
+     32.8,
+     "and lead us into the Super Bowl."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 33.0,
+   "out": 41.0,
+   "lines": [
+    [
+     32.9,
+     35.0,
+     "For Ben was the kingdom"
+    ],
+    [
+     35.0,
+     38.9,
+     "and now Rudolph is our glory forever and ever."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "punch": "FOREVER"
+  }
+ ]
+}

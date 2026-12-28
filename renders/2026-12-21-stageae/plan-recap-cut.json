@@ -1,0 +1,54 @@
+{
+ "song": "/tmp/pgh.wav",
+ "start": 0,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "shots": [
+  {
+   "clip": "footage/stageae-1220/A001_12201145_C020.mov",
+   "in": 10.0,
+   "beats": 4,
+   "x": 0.55
+  },
+  {
+   "clip": "footage/stageae-1220/A001_12201129_C017.mov",
+   "in": 62.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3954.mov",
+   "in": 16.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/A001_12201129_C017.mov",
+   "in": 74.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/A001_12201129_C017.mov",
+   "in": 30.0,
+   "beats": 4,
+   "x": 0.5
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3030.mov",
+   "in": 0.5,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/A001_12201129_C017.mov",
+   "in": 86.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/A001_12201145_C020.mov",
+   "in": 40.0,
+   "beats": 4,
+   "x": 0.6
+  }
+ ]
+}

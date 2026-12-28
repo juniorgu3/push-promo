@@ -1,1 +1,12 @@
 kit/assets/film/
+
+# local-only work files (never commit footage or fan faces)
+footage/stageae-1220/
+footage/tc-1226/
+footage/misc/
+footage/band-ref/
+faces/
+digs/
+kit/band/
+kit/__pycache__/
+renders/**/*-raw.mp4

@@ -1,0 +1,59 @@
+{
+ "song": "/tmp/oip.wav",
+ "start": 0,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "shots": [
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12262137_C024.mov",
+   "in": 50.5,
+   "beats": 4,
+   "x": 0.55
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12261941_C023.mov",
+   "in": 8,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12262137_C024.mov",
+   "in": 78.5,
+   "beats": 2,
+   "x": 0.55
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12262137_C024.mov",
+   "in": 64,
+   "beats": 2,
+   "x": 0.72
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12261941_C023.mov",
+   "in": 99.5,
+   "beats": 2,
+   "x": 0.17
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12261924_C022.mov",
+   "in": 22,
+   "beats": 2,
+   "x": 0.55
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12262137_C024.mov",
+   "in": 22,
+   "beats": 4,
+   "x": 0.5
+  },
+  {
+   "clip": "footage/tc-1226/kmetzjj_A001_12262137_C024.mov",
+   "in": 155,
+   "beats": 4,
+   "x": 0.45
+  }
+ ]
+}

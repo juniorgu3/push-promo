@@ -1,0 +1,111 @@
+{
+ "style": "rig",
+ "look": "kodachrome",
+ "film": true,
+ "cover": {
+  "text": "TOE WARMER|LESSON",
+  "at": 0.5
+ },
+ "music": null,
+ "sfx": "cuts",
+ "shots": [
+  {
+   "clip": "footage/stageae-1220/IMG_3044.mov",
+   "in": 0.0,
+   "out": 2.0,
+   "lines": [
+    [
+     0.0,
+     2.0,
+     "10 minutes to show!"
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3042.mov",
+   "in": 0.0,
+   "out": 4.1,
+   "lines": [
+    [
+     0.0,
+     4.0,
+     "Jeff just schooled me on toe warmers"
+    ]
+   ],
+   "move": "push",
+   "cut": "whip",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3042.mov",
+   "in": 5.0,
+   "out": 9.1,
+   "lines": [
+    [
+     5.0,
+     9.0,
+     "Got one on the top of your toesies"
+    ]
+   ],
+   "move": "hold",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3042.mov",
+   "in": 16.3,
+   "out": 19.3,
+   "lines": [
+    [
+     16.3,
+     17.0,
+     "Oh yeah."
+    ],
+    [
+     18.0,
+     19.2,
+     "That does work."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3043.mov",
+   "in": 9.3,
+   "out": 16.0,
+   "lines": [
+    [
+     10.7,
+     12.3,
+     "I think I just broke it. I did."
+    ],
+    [
+     12.8,
+     13.9,
+     "That's not good."
+    ],
+    [
+     14.5,
+     15.9,
+     "We're gonna need a new toe warmer"
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true,
+   "punch": "WARMER"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3954.mov",
+   "in": 16.0,
+   "out": 20.5,
+   "lines": [],
+   "move": "push",
+   "cut": "flash"
+  }
+ ]
+}

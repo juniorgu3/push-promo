@@ -1,0 +1,50 @@
+{
+ "song": "/tmp/gww.wav",
+ "start": 0,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "shots": [
+  {
+   "clip": "footage/stageae-1220/A001_12201129_C017.mov",
+   "in": 74.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/A001_12201145_C020.mov",
+   "in": 40.0,
+   "beats": 4,
+   "x": 0.6
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3948.mov",
+   "in": 24.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3948.mov",
+   "in": 11.0,
+   "beats": 4
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3968.mov",
+   "in": 0.5,
+   "beats": 4,
+   "x": 0.45
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3968.mov",
+   "in": 29.0,
+   "beats": 4,
+   "x": 0.6
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3968.mov",
+   "in": 95.0,
+   "beats": 4,
+   "x": 0.5
+  }
+ ]
+}

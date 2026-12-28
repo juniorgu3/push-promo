@@ -1,0 +1,115 @@
+{
+ "style": "rig",
+ "look": "western",
+ "film": true,
+ "cover": {
+  "text": "HAPPY BIRTHDAY,|JESUS",
+  "at": 20.5
+ },
+ "music": null,
+ "sfx": "cuts",
+ "shots": [
+  {
+   "clip": "footage/stageae-1220/C021-bday-vert.mp4",
+   "in": 0.9,
+   "out": 6.4,
+   "lines": [
+    [
+     1.0,
+     2.7,
+     "Hey, we've got a good band here."
+    ],
+    [
+     3.6,
+     6.3,
+     "Maybe we should do one more song with the band right here."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-bday-vert.mp4",
+   "in": 6.7,
+   "out": 17.7,
+   "lines": [
+    [
+     6.7,
+     10.5,
+     "If I'm not mistaken, Jesus has a birthday coming up this week."
+    ],
+    [
+     10.9,
+     13.5,
+     "How about we all sing Happy Birthday to Jesus?"
+    ],
+    [
+     14.2,
+     15.0,
+     "Can we do that?"
+    ],
+    [
+     16.9,
+     17.7,
+     "You guys ready?"
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/C021-bday-vert.mp4",
+   "in": 20.8,
+   "out": 39.6,
+   "lines": [
+    [
+     21.0,
+     24.5,
+     "Happy birthday to you"
+    ],
+    [
+     25.6,
+     28.5,
+     "Happy birthday to you"
+    ],
+    [
+     29.0,
+     34.5,
+     "Happy birthday, dear Jesus"
+    ],
+    [
+     35.2,
+     39.5,
+     "Happy birthday to you"
+    ]
+   ],
+   "move": "push",
+   "cut": "flash",
+   "punch": "JESUS"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-bday-vert.mp4",
+   "in": 61.2,
+   "out": 63.75,
+   "lines": [
+    [
+     61.6,
+     62.95,
+     "Jesus kicked my beer down."
+    ],
+    [
+     63.1,
+     63.75,
+     "God damn Jesus."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "see": {
+    "clip": "footage/stageae-1220/A001_12201136_C019.mov",
+    "in": 4.0
+   }
+  }
+ ]
+}

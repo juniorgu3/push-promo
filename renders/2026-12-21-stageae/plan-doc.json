@@ -1,0 +1,350 @@
+{
+ "style": "rig",
+ "look": "kodachrome",
+ "film": true,
+ "cover": {
+  "text": "BEHIND THE|TAILGATE",
+  "clip": "footage/stageae-1220/IMG_3956.mov",
+  "at": 18.3
+ },
+ "music": null,
+ "sfx": "cuts",
+ "shots": [
+  {
+   "clip": "footage/stageae-1220/A001_12201128_C016.mov",
+   "in": 0.5,
+   "out": 2.3,
+   "lines": [
+    [
+     0.5,
+     2.3,
+     "LOAD-IN"
+    ]
+   ],
+   "move": "pull",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3002.mov",
+   "in": 0.0,
+   "out": 1.9,
+   "lines": [
+    [
+     0.0,
+     1.9,
+     "This is the first for me."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3019.mov",
+   "in": 0.0,
+   "out": 6.7,
+   "lines": [
+    [
+     0.0,
+     2.0,
+     "I'm not out here right now..."
+    ],
+    [
+     2.1,
+     4.9,
+     "They burn you up on the lowest mode, but today I need it."
+    ],
+    [
+     5.1,
+     6.7,
+     "These are the hand warmers too."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3041.mov",
+   "in": 0.0,
+   "out": 1.6,
+   "lines": [
+    [
+     0.0,
+     1.6,
+     "THE TOE WARMER LESSON"
+    ]
+   ],
+   "move": "hold",
+   "cut": "whip"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3956.mov",
+   "in": 0.0,
+   "out": 2.9,
+   "lines": [
+    [
+     0.0,
+     2.9,
+     "It's content. It's content. It's content."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "punch": "CONTENT"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3041.mov",
+   "in": 17.6,
+   "out": 19.0,
+   "lines": [
+    [
+     17.6,
+     19.0,
+     "Keep it nice and toasty."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3041.mov",
+   "in": 42.4,
+   "out": 47.0,
+   "lines": [
+    [
+     42.4,
+     44.0,
+     "I will promise you, your feet will be cold."
+    ],
+    [
+     44.5,
+     47.0,
+     "Confucius say? Confucius say, yeah, that's right."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3956.mov",
+   "in": 17.4,
+   "out": 20.0,
+   "lines": [
+    [
+     17.4,
+     20.0,
+     "This is like an unboxing. Oh, man."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3042.mov",
+   "in": 0.0,
+   "out": 3.9,
+   "lines": [
+    [
+     0.0,
+     3.9,
+     "So Jeff just schooled me on toe warmers."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3956.mov",
+   "in": 31.4,
+   "out": 36.8,
+   "lines": [
+    [
+     31.4,
+     34.3,
+     "By the way, you put 'em on top of the toes."
+    ],
+    [
+     34.5,
+     36.8,
+     "Oh, what technique? I had no idea."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3956.mov",
+   "in": 38.6,
+   "out": 41.1,
+   "lines": [
+    [
+     38.6,
+     41.1,
+     "Then you don't have to walk like Frankenstein."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3956.mov",
+   "in": 47.3,
+   "out": 48.8,
+   "lines": [
+    [
+     47.3,
+     48.8,
+     "I'm a top kind of guy."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "punch": "TOP"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3043.mov",
+   "in": 10.6,
+   "out": 16.0,
+   "lines": [
+    [
+     10.6,
+     12.3,
+     "I think I just broke it. I did."
+    ],
+    [
+     12.8,
+     13.9,
+     "That's not good."
+    ],
+    [
+     14.2,
+     15.9,
+     "We're gonna need a new toe warmer."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "tight": true
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3044.mov",
+   "in": 0.0,
+   "out": 2.0,
+   "lines": [
+    [
+     0.0,
+     2.0,
+     "10 minutes to show!"
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3045.mov",
+   "in": 38.5,
+   "out": 41.7,
+   "lines": [
+    [
+     38.5,
+     41.7,
+     "I think that completes our lesson."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard"
+  },
+  {
+   "clip": "renders/2026-12-21-stageae/recap-raw.mp4",
+   "in": 0.0,
+   "out": 12.1,
+   "lines": [
+    [
+     0.0,
+     1.6,
+     "SHOWTIME"
+    ]
+   ],
+   "move": "hold",
+   "cut": "flash"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 9.2,
+   "out": 10.9,
+   "lines": [
+    [
+     9.2,
+     10.9,
+     "THE PRAYER"
+    ]
+   ],
+   "move": "hold",
+   "cut": "hard"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 11.0,
+   "out": 22.1,
+   "lines": [
+    [
+     11.2,
+     13.3,
+     "Dear Father, Art Rooney in heaven,"
+    ],
+    [
+     14.2,
+     17.3,
+     "Heinz Field be thy name, thy kingdom come,"
+    ],
+    [
+     17.6,
+     22.0,
+     "six Super Bowls won on earth, right here in Pittsburgh."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "punch": "PITTSBURGH"
+  },
+  {
+   "clip": "footage/stageae-1220/C021-prayer-vert.mp4",
+   "in": 32.9,
+   "out": 41.0,
+   "lines": [
+    [
+     32.9,
+     35.0,
+     "For Ben was the kingdom"
+    ],
+    [
+     35.0,
+     38.9,
+     "and now Rudolph is our glory forever and ever."
+    ]
+   ],
+   "move": "push",
+   "cut": "hard",
+   "punch": "FOREVER"
+  },
+  {
+   "clip": "footage/stageae-1220/IMG_3042.mov",
+   "in": 21.7,
+   "out": 25.0,
+   "lines": [
+    [
+     21.7,
+     25.0,
+     "We will not be wearing these over to the game."
+    ]
+   ],
+   "move": "pull",
+   "cut": "hard",
+   "see": {
+    "clip": "footage/stageae-1220/IMG_3968.mov",
+    "in": 40.0
+   }
+  }
+ ]
+}

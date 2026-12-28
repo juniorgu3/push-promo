@@ -1,0 +1,37 @@
+{
+ "style": "rig",
+ "look": "kodachrome",
+ "film": true,
+ "cover": {
+  "text": "STAGE TO|THE STANDS",
+  "at": 0.3
+ },
+ "music": null,
+ "sfx": "none",
+ "shots": [
+  {
+   "clip": "renders/2026-12-21-stageae/stands-raw.mp4",
+   "in": 0.0,
+   "out": 11.3,
+   "lines": [
+    [
+     0.1,
+     3.3,
+     "The Steeler Tailgate stage"
+    ],
+    [
+     5.1,
+     8.2,
+     "Then straight into the game"
+    ],
+    [
+     9.3,
+     11.3,
+     "Next: Tequila Cowboy, Jan 8 + 9"
+    ]
+   ],
+   "move": "hold",
+   "cut": "hard"
+  }
+ ]
+}
