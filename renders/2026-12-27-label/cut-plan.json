@@ -1,0 +1,41 @@
+{
+ "song": "songs/pittsburgh-pa-hook.m4a (as wav)",
+ "start": 0.05,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "shots": [
+  {
+   "clip": "clips/1SeVI5A-aaPqfLFfvAnaBl6F8A4sGCAxb.mov",
+   "in": 93.5,
+   "beats": 6
+  },
+  {
+   "clip": "clips/1Q2eyi9WCwwxnhTA9LjBqsDgLHJynUPAZ.mov",
+   "in": 4.3,
+   "beats": 4
+  },
+  {
+   "clip": "clips/1sYsTwJVzSK245tbEJbaAks60LiusmDQ_.mov",
+   "in": 15.0,
+   "beats": 6
+  },
+  {
+   "clip": "clips/1oxMOQSZV_0iRvXXsOHi8Jr8fpShmwsuB.mov",
+   "in": 41.0,
+   "beats": 4
+  },
+  {
+   "clip": "clips/1oxMOQSZV_0iRvXXsOHi8Jr8fpShmwsuB.mov",
+   "in": 49.8,
+   "beats": 4
+  },
+  {
+   "clip": "clips/1Q2eyi9WCwwxnhTA9LjBqsDgLHJynUPAZ.mov",
+   "in": 20.5,
+   "beats": 6
+  }
+ ]
+}

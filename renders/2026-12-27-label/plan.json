@@ -1,0 +1,36 @@
+[
+ {
+  "id": "band-steelers-sunday",
+  "account": "band",
+  "route": "Metricool 8476753: IG reel (+ collaborator @stageae), FB Page reel, TikTok, YouTube Short; autoPublish true",
+  "when": "2027-01-03T12:10:00-05:00",
+  "pillar": "(a) live moment / (e) fan love, no ask",
+  "file": "band-steelers-sunday.mp4",
+  "cover": "band-steelers-sunday-cover.jpg",
+  "song": "Pittsburgh, PA",
+  "length_s": 11.8,
+  "clips": [
+   "drive:1Q2eyi9WCwwxnhTA9LjBqsDgLHJynUPAZ",
+   "drive:1SeVI5A-aaPqfLFfvAnaBl6F8A4sGCAxb",
+   "drive:1sYsTwJVzSK245tbEJbaAks60LiusmDQ_",
+   "drive:1oxMOQSZV_0iRvXXsOHi8Jr8fpShmwsuB"
+  ],
+  "fan_credit": "@kmetzjj (all 4 clips approved:true, review use)",
+  "ig": "Steelers Sunday at Stage AE.\n🎥 @kmetzjj · @stageae, Pittsburgh\n\n♪ \"Pittsburgh, PA\" by Junior and The Push. Link in bio: juniorandthepush.com/links\n\nWere you in that crowd?\n\nFollow @juniorandthepush · @pushlitemusic · @juniorguthriemusic\n#JuniorAndThePush #Pittsburgh #Steelers #CountryMusic #LiveMusic\n",
+  "fb": "Steelers Sunday at Stage AE.\n🎥 @kmetzjj · Stage AE, Pittsburgh\n\n♪ \"Pittsburgh, PA\" by Junior and The Push\nhttps://www.facebook.com/1790884839709027\n\nWere you in that crowd?\n",
+  "tiktok": "Steelers Sunday at Stage AE. 🎥 @kmetzjj ♪ \"Pittsburgh, PA\" by Junior and The Push. Link in bio. Were you in that crowd? #pittsburgh #steelers #countrymusic #livemusic\n",
+  "youtube_title": "Steelers Sunday · Pittsburgh, PA · Stage AE",
+  "status": "awaiting Junior's OK",
+  "notes": "Track version only: the live audio in these clips is covers (one is Folsom Prison Blues), so no live-audio cut and no lyric captions. Nobody sings on screen in sync."
+ },
+ {
+  "id": "band-first-time",
+  "account": "band",
+  "route": "Metricool 8476753 (as in renders/2026-12-20-label/plan.json)",
+  "when": "2026-12-30T19:10:00-05:00",
+  "pillar": "(e) fan love, no ask",
+  "file": "../2026-12-20-label/band-first-time.mp4",
+  "cover": "../2026-12-20-label/band-first-time-cover.jpg",
+  "status": "re-offered Dec 27 (offered Dec 13 and Dec 20, never answered)"
+ }
+]
