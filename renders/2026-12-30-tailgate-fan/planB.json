@@ -1,0 +1,54 @@
+{
+ "song": "/home/claude/mbm.wav",
+ "start": 0,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "shots": [
+  {
+   "clip": "/home/claude/foot/new/1000029944.mp4",
+   "in": 2.0,
+   "beats": 4
+  },
+  {
+   "clip": "/home/claude/foot/new/1000030064.mp4",
+   "in": 32.1,
+   "beats": 4,
+   "x": 0.4
+  },
+  {
+   "clip": "/home/claude/foot/new/1000029720.mp4",
+   "in": 91.6,
+   "beats": 4,
+   "x": 0.43
+  },
+  {
+   "clip": "/home/claude/foot/new/1000029944.mp4",
+   "in": 18.4,
+   "beats": 4
+  },
+  {
+   "clip": "/home/claude/foot/new/1000029812.mp4",
+   "in": 28.0,
+   "beats": 2
+  },
+  {
+   "clip": "/home/claude/foot/new/1000029931.mp4",
+   "in": 4.6,
+   "beats": 2
+  },
+  {
+   "clip": "/home/claude/foot/new/1000029812.mp4",
+   "in": 76.2,
+   "beats": 4
+  },
+  {
+   "clip": "/home/claude/foot/close.mp4",
+   "in": 4.4,
+   "beats": 6,
+   "x": 0.5
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-17",
+"updated": "2026-12-31",
 "items": [
 {
 "k": "photo",
@@ -385,6 +385,54 @@
 "f": "renders/2026-12-17-gu3-ad/gu3-your-next-customer.mp4",
 "b": 3547080,
 "c": "renders/2026-12-17-gu3-ad/gu3-your-next-customer-cover.jpg"
+},
+{
+"k": "video",
+"t": "Toe Warmers 101",
+"f": "renders/2026-12-30-band-cuts/toe-warmers-101.mp4",
+"b": 39070129,
+"at": "2026-12-31T17:00:00-05:00",
+"c": "renders/2026-12-30-band-cuts/toe-warmers-101-cover.jpg"
+},
+{
+"k": "video",
+"t": "Load-In to Loud",
+"f": "renders/2026-12-30-band-cuts/load-in-to-loud.mp4",
+"b": 17481027,
+"at": "2027-01-01T19:00:00-05:00",
+"c": "renders/2026-12-30-band-cuts/load-in-to-loud-cover.jpg"
+},
+{
+"k": "video",
+"t": "Saturday Night",
+"f": "renders/2026-12-30-band-cuts/saturday-night.mp4",
+"b": 17635576,
+"at": "2027-01-02T19:00:00-05:00",
+"c": "renders/2026-12-30-band-cuts/saturday-night-cover.jpg"
+},
+{
+"k": "video",
+"t": "Score Predictions",
+"f": "renders/2026-12-30-tailgate-fan/score-predictions.mp4",
+"b": 18042769,
+"at": "2027-01-03T11:00:00-05:00",
+"c": "renders/2026-12-30-tailgate-fan/score-predictions-cover.jpg"
+},
+{
+"k": "video",
+"t": "Tequila Cowboy, Jan 8 + 9",
+"f": "renders/2026-12-30-band-cuts/tequila-cowboy-jan-8-9.mp4",
+"b": 16742469,
+"at": "2027-01-04T19:00:00-05:00",
+"c": "renders/2026-12-30-band-cuts/tequila-cowboy-jan-8-9-cover.jpg"
+},
+{
+"k": "video",
+"t": "Personal Space",
+"f": "renders/2026-12-30-tailgate-fan/personal-space.mp4",
+"b": 12726179,
+"at": "2027-01-06T19:00:00-05:00",
+"c": "renders/2026-12-30-tailgate-fan/personal-space-cover.jpg"
 }
 ]
 }
